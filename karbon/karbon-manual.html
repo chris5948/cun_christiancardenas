@@ -1,0 +1,1289 @@
+<title>KARBON Manual de Marca</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Archivo:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: manual de marca en bandas a todo el ancho que alternan "cal" (blanco muro) y "carbón";
+   cada capítulo = una banda con rótulo técnico a la izquierda y contenido en retícula de 12 columnas.
+   Look único elegido a propósito (los colores de marca no cambian con el tema del visor). */
+:root{
+  --carbon:#0B0B0B;     /* negro tinta / carbón */
+  --cal:#FFFFFF;        /* blanco muro */
+  --noche:#142875;      /* azul arándano = "Noche" */
+  --brasa:#FF6B35;      /* naranja rosado = "Brasa" */
+  --ceniza:#EDEDEA;     /* neutro cálido para superficies */
+  --grafito:#5B5B58;    /* texto secundario */
+  --linea:#D6D6D1;
+  --f-display:"Oswald","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --f-body:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --maxw:1180px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--cal);color:var(--carbon);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,h4{font-family:var(--f-display);font-weight:700;text-transform:uppercase;line-height:1.02;margin:0;text-wrap:balance;letter-spacing:.005em}
+h2{font-size:clamp(2.2rem,5.2vw,4.2rem)}
+h3{font-size:clamp(1.25rem,2.2vw,1.6rem);font-weight:600}
+h4{font-size:1.05rem;font-weight:600;letter-spacing:.03em}
+p{margin:0}
+.lead{font-size:1.15rem;max-width:62ch;color:var(--grafito)}
+.mono{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+.muted{color:var(--grafito)}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible+span{outline:3px solid var(--brasa);outline-offset:3px}
+svg.tag{display:block;width:100%;height:auto}
+
+/* ---------- sticky nav ---------- */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--carbon)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--carbon);color:var(--cal)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:52px}
+.nav .brand{width:86px;flex:none;color:var(--cal)}
+.nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;white-space:nowrap;opacity:.72}
+.nav a:hover{opacity:1;color:var(--brasa)}
+
+/* ---------- bands ---------- */
+section{padding-block:clamp(56px,8vw,104px)}
+.band-dark{background:var(--carbon);color:var(--cal)}
+.band-dark .lead,.band-dark .muted{color:#B9B9B4}
+.band-noche{background:var(--noche);color:var(--cal)}
+.band-noche .lead,.band-noche .muted{color:#C9D0EC}
+.band-gris{background:var(--ceniza)}
+.chap{display:grid;grid-template-columns:180px 1fr;gap:32px;margin-bottom:44px;align-items:end}
+.chap .num{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;border-top:2px solid currentColor;padding-top:10px}
+.chap .num b{display:block;font-family:var(--f-display);font-size:3rem;line-height:1;letter-spacing:0;margin-top:6px}
+.chap > div{min-width:0;display:grid;gap:16px}
+@media (max-width:760px){.chap{grid-template-columns:1fr;gap:16px}.chap .num b{font-size:2.2rem}}
+
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:900px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.grid > *{min-width:0}
+
+.panel{border:1px solid var(--linea);padding:24px;background:var(--cal);display:grid;gap:12px;align-content:start}
+.band-dark .panel{background:#151515;border-color:#2A2A2A}
+.band-gris .panel{background:var(--cal)}
+.tagline{font-family:var(--f-display);text-transform:uppercase;font-weight:600;font-size:1.4rem;line-height:1.1}
+.pill{display:inline-block;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border:1px solid currentColor;border-radius:2px;white-space:nowrap}
+.pill.ok{background:#1F7A4A;color:#fff;border-color:#1F7A4A}
+.pill.fix{background:var(--brasa);color:var(--carbon);border-color:var(--brasa)}
+.pill.no{background:var(--carbon);color:#fff;border-color:var(--carbon)}
+ul.clean{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+ul.clean li{padding-left:18px;position:relative}
+ul.clean li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:2px;background:var(--brasa)}
+
+/* ---------- hero ---------- */
+.hero{background:var(--carbon);color:var(--cal);margin-top:0;padding-block:clamp(48px,7vw,96px) clamp(40px,6vw,72px);position:relative;overflow:hidden}
+.hero .meta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.hero .logo{max-width:820px;margin:clamp(28px,5vw,64px) auto clamp(24px,4vw,48px);color:var(--cal)}
+.hero .logo svg{animation:draw 1.4s ease-out both}
+@keyframes draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.hero .sub{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;border-top:1px solid #333;padding-top:20px}
+.hero .sub div{min-width:0}
+.hero .sub b{display:block;font-family:var(--f-display);text-transform:uppercase;font-size:1.25rem;font-weight:600}
+.hero .sub span{color:#A9A9A4;font-size:.9rem}
+@media (max-width:700px){.hero .sub{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- evolution ---------- */
+.evo{display:grid;grid-template-columns:1fr auto 1fr;gap:24px;align-items:center}
+.evo .side{border:1px solid var(--linea);padding:28px;display:grid;gap:14px;justify-items:center;text-align:center;background:var(--cal)}
+.evo .arrow{font-family:var(--f-display);font-size:2.4rem;color:var(--brasa)}
+@media (max-width:760px){.evo{grid-template-columns:1fr}.evo .arrow{transform:rotate(90deg);justify-self:center}}
+.oldlogo{font-family:var(--f-display);font-weight:700;font-size:clamp(2rem,5vw,3.2rem);font-style:italic;letter-spacing:-.01em;line-height:1}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+.tbl{overflow-x:auto;border:1px solid var(--linea);background:var(--cal)}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--linea);vertical-align:top}
+th{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;font-weight:500;background:var(--ceniza)}
+td:first-child{white-space:nowrap;font-family:var(--f-mono);font-size:.78rem}
+tr:last-child td{border-bottom:none}
+
+/* ---------- logo system ---------- */
+.lockups{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
+@media (max-width:760px){.lockups{grid-template-columns:1fr}}
+.tile{aspect-ratio:4/3;max-width:100%;display:grid;place-items:center;padding:12%;position:relative}
+.tile .cap{position:absolute;left:14px;bottom:12px;right:14px;display:flex;justify-content:space-between;gap:8px}
+.krbn{font-family:var(--f-display);font-weight:700;letter-spacing:.01em;line-height:.9;font-size:clamp(3rem,9vw,6.5rem)}
+.stack{font-family:var(--f-display);font-weight:700;line-height:.86;font-size:2.4rem;text-align:center;letter-spacing:.02em}
+.versions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--linea)}
+.versions > div{aspect-ratio:1/1;display:grid;place-items:center;padding:16%;position:relative}
+.versions .cap{position:absolute;left:10px;bottom:8px}
+@media (max-width:700px){.versions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.clear{position:relative;border:1px dashed var(--brasa);padding:44px;background:repeating-linear-gradient(45deg,rgba(255,107,53,.07) 0 6px,transparent 6px 12px)}
+.clear .inner{background:var(--cal);outline:1px solid var(--brasa);padding:0}
+.clear .x{position:absolute;font-family:var(--f-mono);font-size:.7rem;color:var(--brasa);font-weight:500}
+.dont{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:700px){.dont{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dont figure{margin:0;border:1px solid var(--linea);background:var(--cal)}
+.dont .art{aspect-ratio:3/2;display:grid;place-items:center;padding:14%;position:relative;overflow:hidden}
+.dont .art::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 1.5px),#D3261E calc(50% - 1.5px),#D3261E calc(50% + 1.5px),transparent calc(50% + 1.5px))}
+.dont figcaption{padding:10px 12px;font-size:.85rem;border-top:1px solid var(--linea)}
+
+/* ---------- color ---------- */
+.swatches{display:grid;grid-template-columns:3fr 2fr 1.4fr 1fr;gap:0;min-height:300px;border:1px solid var(--linea)}
+@media (max-width:760px){.swatches{grid-template-columns:1fr 1fr}}
+.sw{padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-width:0}
+.sw .name{font-family:var(--f-display);text-transform:uppercase;font-size:2rem;font-weight:700;line-height:1}
+.sw dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:0;font-family:var(--f-mono);font-size:.75rem}
+.sw dt{opacity:.65}.sw dd{margin:0}
+.ratio{display:flex;height:22px;border:1px solid var(--linea)}
+.ratio span{display:block;height:100%}
+.fixnote{border-left:4px solid var(--brasa);background:#FFF3EE;padding:16px 18px;display:grid;gap:6px}
+.contrast{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:700px){.contrast{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.contrast div{padding:18px 14px;font-family:var(--f-display);font-size:1.3rem;text-transform:uppercase;font-weight:600;display:grid;gap:6px}
+.contrast small{font-family:var(--f-mono);font-size:.68rem;font-weight:400;letter-spacing:.06em}
+
+/* ---------- type ---------- */
+.specimen{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+@media (max-width:860px){.specimen{grid-template-columns:1fr}}
+.specimen .big{font-size:4.4rem;line-height:1;margin:6px 0 4px}
+.scale{display:grid;gap:10px;border-top:1px solid var(--linea);padding-top:16px}
+.scale div{display:grid;grid-template-columns:90px 1fr;gap:16px;align-items:baseline}
+.scale div > *{min-width:0;overflow-wrap:anywhere}
+
+/* ---------- mockups ---------- */
+.mock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media (max-width:860px){.mock{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.mock{grid-template-columns:1fr}}
+.mock figure{margin:0;display:grid;gap:10px;align-content:start}
+.mock .stage{aspect-ratio:1/1;max-width:100%;display:grid;place-items:center;position:relative;overflow:hidden}
+.mock figcaption b{font-family:var(--f-display);text-transform:uppercase;font-weight:600;font-size:1.05rem;display:block}
+.mock figcaption{font-size:.88rem;color:var(--grafito)}
+.band-dark .mock figcaption{color:#B9B9B4}
+.tee{width:82%;height:auto}
+.label{width:70%;aspect-ratio:5/2;background:var(--carbon);color:var(--cal);display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px;padding:0 8%;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.hang{width:46%;aspect-ratio:1/1.75;background:var(--brasa);border-radius:4px;display:grid;grid-template-rows:auto 1fr auto;padding:12% 10%;position:relative;box-shadow:0 12px 26px rgba(0,0,0,.2);transform:rotate(-6deg)}
+.hang::before{content:"";position:absolute;top:6%;left:50%;width:12%;aspect-ratio:1;border-radius:50%;background:var(--ceniza);transform:translateX(-50%)}
+.bag{width:64%;aspect-ratio:1/1.12;background:var(--noche);color:var(--cal);display:grid;place-items:center;padding:12%;position:relative;box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.bag::before{content:"";position:absolute;top:-14%;left:30%;width:40%;height:24%;border:5px solid var(--noche);border-bottom:none;border-radius:40px 40px 0 0}
+.sticker{width:62%;aspect-ratio:1;border-radius:50%;background:var(--cal);color:var(--carbon);display:grid;place-items:center;padding:16%;box-shadow:0 0 0 8px var(--carbon),0 12px 26px rgba(0,0,0,.3);transform:rotate(-10deg)}
+
+/* ---------- phone / social ---------- */
+.phones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+@media (max-width:960px){.phones{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.phones{grid-template-columns:1fr}}
+.phone{border:8px solid var(--carbon);border-radius:28px;overflow:hidden;background:var(--cal);aspect-ratio:9/17;max-width:300px;width:100%;justify-self:center;display:flex;flex-direction:column;position:relative}
+.band-dark .phone{border-color:#2E2E2E}
+.phone .scr{flex:1;position:relative;display:flex;flex-direction:column;min-height:0}
+.phone .hdr{display:flex;align-items:center;gap:8px;padding:10px 12px;font-size:.78rem;font-weight:700;color:var(--carbon);background:var(--cal)}
+.phone .av{width:26px;height:26px;border-radius:50%;background:var(--carbon);color:var(--cal);display:grid;place-items:center;font-family:var(--f-display);font-size:.5rem;line-height:.8;text-align:center;flex:none}
+.phone .cap{font-size:.74rem;line-height:1.4;padding:10px 12px;color:var(--carbon);background:var(--cal)}
+.ph-label{margin-top:10px;display:grid;gap:4px;justify-items:center;text-align:center}
+.ph-label b{font-family:var(--f-display);text-transform:uppercase;font-size:1.1rem;font-weight:600}
+.ph-label span{font-size:.85rem}
+.dots{display:flex;gap:4px;justify-content:center;padding:6px;background:var(--cal)}
+.dots i{width:5px;height:5px;border-radius:50%;background:#C8C8C3}
+.dots i:first-child{background:var(--noche)}
+.bars{display:flex;gap:3px;padding:8px 8px 0;position:absolute;top:0;left:0;right:0;z-index:2}
+.bars i{flex:1;height:2px;background:rgba(255,255,255,.4)}
+.bars i.on{background:#fff}
+
+/* ---------- personas ---------- */
+.persona{border-top:6px solid var(--carbon)}
+.persona.b{border-top-color:var(--noche)}
+.persona.c{border-top-color:var(--brasa)}
+.persona dl{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;margin:0;font-size:.92rem}
+.persona dt{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--grafito);padding-top:3px}
+.persona dd{margin:0}
+
+/* ---------- roadmap ---------- */
+.road{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border:1px solid #2A2A2A}
+@media (max-width:960px){.road{grid-template-columns:1fr}}
+.road > div{padding:22px;border-right:1px solid #2A2A2A;display:grid;gap:10px;align-content:start;min-width:0}
+.road > div:last-child{border-right:none}
+@media (max-width:960px){.road > div{border-right:none;border-bottom:1px solid #2A2A2A}.road > div:last-child{border-bottom:none}}
+.road .when{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--brasa)}
+.road h3{font-size:1.35rem}
+.road ul{margin:0;padding-left:18px;font-size:.9rem;color:#C9C9C4;display:grid;gap:6px}
+
+/* ---------- funnel ---------- */
+.funnel{display:grid;gap:6px}
+.funnel > div{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center;padding:16px 20px;color:var(--cal);min-width:0}
+.funnel > div > *{min-width:0}
+.funnel b{font-family:var(--f-display);text-transform:uppercase;font-size:1.3rem;font-weight:600}
+@media (max-width:640px){.funnel > div{grid-template-columns:1fr;gap:4px}}
+
+/* ---------- checklist ---------- */
+.check{display:grid;gap:0;border:1px solid var(--linea);background:var(--cal)}
+.check label{display:grid;grid-template-columns:22px 1fr auto;gap:12px;padding:12px 16px;border-bottom:1px solid var(--linea);cursor:pointer;align-items:start}
+.check label:last-child{border-bottom:none}
+.check input{width:18px;height:18px;margin:3px 0 0;accent-color:var(--carbon)}
+.check input:checked ~ span{text-decoration:line-through;color:var(--grafito)}
+.progress{height:8px;background:var(--ceniza);border:1px solid var(--linea)}
+.progress i{display:block;height:100%;background:var(--brasa);width:0;transition:width .3s}
+
+/* ---------- portfolio ---------- */
+.pf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media (max-width:860px){.pf{grid-template-columns:1fr}}
+.pf figure{margin:0;display:grid;gap:10px}
+.pf .sheet{aspect-ratio:1.414/1;max-width:100%;border:1px solid var(--linea);overflow:hidden;position:relative;background:var(--cal)}
+.calendar td,.calendar th{font-size:.85rem}
+.calendar td:first-child{font-family:var(--f-mono)}
+footer{padding-block:48px;background:var(--carbon);color:#A9A9A4;font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.quote{font-family:var(--f-display);text-transform:uppercase;font-weight:600;font-size:clamp(1.6rem,3.6vw,2.6rem);line-height:1.08;max-width:24ch}
+.hl{color:var(--brasa)}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="tag" viewBox="186 229 813 386"><g fill="currentColor" fill-rule="evenodd"><path d="M 325.4 279.8 C 314.2 289.5 307.8 294 290.7 304.3 C 285.8 307.2 277.3 312.3 277.2 312.3 C 277 312.5 276.8 312.7 276.5 312.8 C 275.5 313.3 274.4 313.1 274.3 313.1 C 273.7 313 273.2 312.8 272.8 312.5 C 272.5 312.2 270.4 310.8 271 308.2 C 271.1 307.7 271.3 307.1 271.6 306.7 C 271.8 306.2 272.2 305.8 272.7 305.5 C 273.2 305 288.4 293.9 296.4 287.5 C 308.5 277.8 314.3 271.4 332.7 250.4 C 333.2 249.9 333.6 249.3 334.1 248.9 C 334.5 248.5 334.9 248.1 335.3 247.8 C 335.8 247.5 338.2 245.9 341.6 246.5 C 343.2 246.8 344.4 247.6 344.6 247.7 C 344.6 247.7 346 248.8 346 248.8 C 346.4 249.2 346.8 249.6 347.1 250.1 C 347.4 250.5 349 252.9 348.5 256.3 C 348.2 258 347.4 259.1 347.3 259.4 C 347.2 259.5 346.7 260.2 346.2 260.7 C 341.1 265.5 331.2 274.7 325.4 279.8 Z M 325.4 279.8 "/><path d="M 331 251.6 C 332.8 247.2 337.8 245.2 342.1 247 C 346.5 248.8 348.5 253.8 346.7 258.1 C 343.2 266.4 335.4 284.9 311.6 363.9 C 308.6 373.8 307.3 372.9 272.1 486.8 C 270.7 491.3 265.9 493.8 261.4 492.4 C 257 491 254.4 486.3 255.8 481.8 C 291 368 292.4 368.9 295.3 359 C 319.5 278.7 327.5 259.9 331 251.6 Z M 331 251.6 "/><path d="M 272.3 482 C 271.7 486.7 267.4 489.9 262.8 489.3 C 258.1 488.7 254.9 484.4 255.5 479.7 C 258.9 454.8 254 438.6 245.4 428.5 C 233.1 414.2 214 412.5 205.6 414 C 200.9 414.8 196.6 411.7 195.7 407.1 C 194.9 402.5 198 398.1 202.7 397.2 C 214.4 395.2 241.2 397.5 258.3 417.5 C 269.2 430.2 276.6 450.4 272.3 482 Z M 272.3 482 "/><path d="M 207 412.1 C 203.1 414.6 197.8 413.5 195.3 409.6 C 192.7 405.6 193.9 400.3 197.8 397.8 C 231.6 376.2 255.6 352.8 261.2 342.8 C 263.5 338.7 268.7 337.2 272.8 339.5 C 276.9 341.8 278.3 347 276 351.1 C 269.9 362 244.1 388.3 207 412.1 Z M 207 412.1 "/><path d="M 437.7 240.2 C 440.4 236.3 445.7 235.4 449.6 238 C 453.4 240.7 454.4 246 451.7 249.8 C 441.5 264.7 392.6 335.8 283 399.9 C 279 402.3 273.8 400.9 271.4 396.9 C 269 392.9 270.4 387.7 274.4 385.3 C 380.5 323.2 427.8 254.6 437.7 240.2 Z M 437.7 240.2 "/><path d="M 388.2 492.5 C 387.6 491.3 386.6 489.4 384.8 486 C 384.7 485.8 383.4 483.4 381.4 479.8 C 381.1 479.3 378.9 475 375.5 469.4 C 374.6 467.9 371.4 462.5 365.4 454.1 C 358.8 445 351.3 436.3 341.7 426.1 C 327.8 411.4 311.3 396 296.5 382.7 C 295.9 382.1 295.9 382.1 295.4 381.4 C 295.1 381 293.4 378.6 293.8 375.1 C 294.1 373.5 294.8 372.3 294.9 372 C 294.9 372 295.9 370.7 295.9 370.7 C 296.4 370.3 296.8 369.8 297.2 369.5 C 297.6 369.2 300 367.5 303.4 368 C 305.1 368.2 306.3 368.9 306.6 369 C 307 369.3 307.5 369.7 307.9 370.1 C 307.9 370.1 314 375.5 319.4 380.6 C 330.8 391.1 348.4 407.7 361.9 423 C 367.2 429.1 374 437.2 380.9 447.1 C 382.6 449.6 386.8 456.1 390 461.8 C 390.5 462.7 393 467.2 395.6 472.5 C 395.7 472.8 396.8 475.2 397.5 476.9 C 397.6 477.1 398.5 479.2 398.7 479.6 C 400.2 483.4 401.2 486.3 401.4 486.7 C 401.5 486.9 403.3 492.3 405.2 499 C 405.6 500.2 405.6 500.3 406.5 503.9 C 407.4 507.2 408.1 510.3 408.1 510.3 C 408.1 510.3 408.5 512.6 408.6 513 C 408.7 513.3 408.7 513.3 408.8 513.6 L 409 514.3 C 409.1 514.8 409.3 515.4 409.2 515.9 C 409.2 516.5 409.1 517 408.9 517.5 C 408.6 518 408.3 518.5 407.9 518.8 C 407.9 518.8 406.5 519.7 406.5 519.7 C 405.9 519.8 405.4 520 404.8 519.9 C 404.3 519.9 403.7 519.8 403.2 519.5 C 402.7 519.3 402.3 519 401.9 518.6 C 401.6 518.2 401.3 517.6 401.1 517.2 C 400.9 517 400.9 516.7 400.8 516.5 C 400.7 516.2 400.7 516.2 400.5 515.9 C 399.5 514.1 399.4 514.1 398.9 513 C 396.1 507.4 395 505.4 394.2 504 C 391.1 497.6 388.9 493.6 388.2 492.5 Z M 388.2 492.5 "/><path d="M 486.5 285 C 485.3 287.1 481.9 293 477.4 301.6 C 476.9 302.6 473.6 308.4 468.8 318 C 468.2 319.1 467 321.4 464.4 326.5 C 463.9 327.4 462.7 329.5 460.2 334.4 C 459.7 335.3 457.7 339.1 454.2 345.9 C 453.6 347 451 351.9 447.2 359.6 C 446.2 361.5 440.3 372.9 432.2 390.4 C 428.1 399.3 418.8 419.1 407.1 448.4 C 407.1 448.5 406 451.1 404.5 454.7 C 403.7 456.6 403.6 456.6 401 462.7 C 400.9 463 398.1 469.3 394.9 476.7 C 393.8 479.2 391.5 484.3 386.7 495.6 C 386.7 495.6 386.3 496.4 386.3 496.4 C 386.1 496.8 386 497.1 385.7 497.5 C 385.5 497.8 384.4 499.4 382.2 500.1 C 381.1 500.4 380.2 500.3 380 500.2 C 380 500.2 378.9 500 378.9 500 C 378.6 499.8 378.3 499.7 378 499.5 C 376.1 498.4 375.5 496.4 375.4 496.1 C 375.1 494.9 375.2 494 375.2 493.8 C 375.2 493.4 375.3 493 375.4 492.6 C 375.5 492.1 379.9 476.2 381.3 471.7 C 382.8 466.9 385.4 458.7 386.3 456.2 C 388.3 450.3 388.7 449.2 389 448.6 C 389.1 448.1 390.9 443.2 391.3 442.2 C 391.4 442 393.9 435.7 396.5 429.4 C 398.3 425.2 408.1 401.3 419.8 377 C 422 372.5 426.2 363.6 432 352.4 C 432.3 351.8 437 343 440.6 336.6 C 443.5 331.4 446 327.2 446.4 326.6 C 450.1 320.5 451.1 319 451.5 318.3 C 455.3 312.4 456.4 310.8 456.9 310.2 C 458.2 308.3 462.1 302.6 467.1 295.8 C 467.8 294.9 471.9 289.6 475.7 284.8 C 478.2 281.8 479.5 280.2 479.5 280.2 C 479.6 280.1 479.6 280.1 480.2 279.2 C 480.4 279 481.2 277.8 482.9 277.4 C 483.5 277.4 484 277.4 484.6 277.5 C 484.6 277.5 486.1 278.1 486.1 278.1 C 486.5 278.5 487 278.9 487.3 279.3 C 487.6 279.8 487.8 280.3 487.8 280.9 C 487.9 281.4 487.9 282 487.8 282.5 C 487.7 283 487.2 283.9 487.2 284 C 486.9 284.5 486.8 284.5 486.5 285 Z M 486.5 285 "/><path d="M 483 438.4 C 482.9 437.9 482.6 436.8 482.1 434.7 C 479.5 423.7 478.3 417.1 478.2 416.6 C 478 415.5 476.9 409.6 476 403.2 C 475.3 398.4 474.7 393.1 474.6 392.2 C 472.2 371 472.1 354.3 472.1 347.1 C 472.1 320.8 474.6 294.2 475.8 281.5 C 475.9 280.6 476.1 279.9 476.1 279.8 C 476.3 279.3 477.1 276.5 480.2 274.8 C 481.7 274 483.1 273.9 483.3 273.8 C 483.3 273.8 485.1 273.8 485.1 273.8 C 485.6 273.9 486.2 274 486.7 274.2 C 487.2 274.3 490 275.2 491.7 278.2 C 492.5 279.7 492.6 281.1 492.7 281.4 C 492.7 281.9 492.7 282.5 492.7 283.1 C 492.7 283.6 490.5 303.6 489.6 325.6 C 489.2 336 488.8 349.6 489.4 365.7 C 490.1 382.7 491.7 395.2 492.9 403.4 C 493.4 407.6 494.1 412.1 495.6 420.7 C 496.8 427.1 497.7 431.3 497.9 432.7 C 498.8 437.5 499.3 439.9 499.5 440.7 C 500.4 445.6 500.9 448.3 501 448.9 C 502.5 457.6 503.7 463.6 503.9 464.5 C 505 471 505.8 475.6 505.9 475.8 C 505.9 476.1 505.9 476.1 506.3 478.7 C 506.4 479.2 506.3 479.2 506.4 479.5 C 506.7 480.4 506.7 480.4 506.7 480.4 C 506.7 480.9 506.9 481.5 506.8 482 C 506.8 482.6 506.6 483.1 506.3 483.6 C 506.1 484 505.7 484.5 505.3 484.8 C 505.3 484.8 503.8 485.6 503.8 485.6 C 503.2 485.7 502.7 485.8 502.1 485.8 C 501.6 485.7 501.1 485.5 500.6 485.3 C 500.1 485 499.7 484.6 499.3 484.2 C 499 483.8 498.8 483.3 498.6 482.8 C 498.4 482.5 498.4 482.2 498.3 481.9 C 498.2 481.7 498.2 481.7 497.2 479.5 C 496.9 478.7 496.9 478.7 496.5 477.9 C 494.2 472.2 492.6 467.9 492.2 466.9 C 491.8 465.8 489.1 458.3 487.1 452.4 C 486.8 451.6 484.8 444.9 484.4 443.5 C 484.3 443.3 484.1 442.3 483.8 441.3 C 483.7 441.1 483 438.5 483 438.4 Z M 483 438.4 "/><path d="M 497.2 367.5 C 497.5 367.5 503.2 367.2 504.1 367.2 C 507 367.2 509.3 367.2 511.2 367.2 C 512.1 367.2 519.3 367.5 525.4 367.7 C 525.5 367.7 530.1 368 534.7 368.2 C 535.5 368.3 535.5 368.2 535.9 368.3 C 536.2 368.3 538.8 368.6 538.9 368.6 C 539.7 368.6 539.7 368.5 539.8 368.5 C 540.3 368.6 540.9 368.6 541.4 368.8 C 541.9 368.9 542.4 369.2 542.8 369.6 C 543.2 369.9 543.6 370.4 543.8 370.9 C 543.8 370.9 544.2 372.5 544.2 372.5 C 544.2 373 544.2 373.6 544 374.1 C 543.8 374.6 543.6 375.1 543.2 375.5 C 542.8 375.9 542.4 376.3 541.9 376.5 C 541.4 376.8 540.9 376.9 540.3 377 C 540 377 539.7 377 539.4 377 C 539.4 377 539.4 377 537.8 377.4 L 536.3 377.7 C 535.4 377.9 526.6 379.4 526.1 379.5 C 525.7 379.6 518 380.7 513 381.5 C 511.4 381.7 510 381.8 505.2 382.5 C 504.6 382.6 502.2 382.8 498.2 383.3 C 496.9 383.5 492.5 383.9 485.8 385 C 483.3 385.3 478.8 385.9 467.6 388.2 C 456.1 390.5 444.6 393.3 430.7 396.9 C 403.2 403.9 370 413.5 369.7 413.6 C 369.2 413.7 368.6 413.8 368.1 413.9 C 367.5 413.9 364.6 414.1 362 411.9 C 360.7 410.8 360 409.6 359.9 409.3 C 359.9 409.3 359.3 407.7 359.3 407.7 C 359.2 407.2 359 406.6 359 406 C 358.9 405.5 358.7 402.6 360.9 399.9 C 362 398.6 363.3 398 363.5 397.9 C 364 397.6 364.6 397.4 365.1 397.2 C 365.3 397.2 374.8 394.5 375.6 394.3 C 389.8 390.2 412.3 384 431.5 379.2 C 431.8 379.1 440 377.1 447.7 375.3 C 449.8 374.8 458.4 372.9 467.3 371.2 C 468.1 371.1 472.4 370.3 476.5 369.7 C 481.5 369 486.2 368.3 494.4 367.7 C 496.8 367.5 497.1 367.5 497.2 367.5 Z M 497.2 367.5 "/><path d="M 517.1 344.6 C 517.4 341.7 517.4 341.7 519 330.6 C 519.1 330 519.1 330 520.1 324 C 520.2 323.4 520.2 323.4 521.4 317.2 C 521.4 316.9 522.3 312.9 524 305.3 C 524.2 304.5 524.8 302.1 526.1 296.4 C 526.3 295.4 526.3 295.4 526.6 294.4 C 526.8 293.8 527 293.2 527 293.2 L 527.1 292.4 C 527.1 292.2 527.2 290.7 528.6 289.6 C 529 289.2 529.5 289 530 288.8 C 530 288.8 531.7 288.6 531.7 288.6 C 532.2 288.8 532.8 288.9 533.3 289.1 C 533.8 289.4 534.2 289.7 534.5 290.2 C 534.9 290.6 535.1 291.1 535.3 291.6 C 535.5 292.1 535.4 292.7 535.5 293.2 C 535.5 293.5 535.4 293.7 535.4 293.9 C 535.4 294.2 535.4 294.2 535.4 294.6 C 535.6 296.7 535.6 296.7 535.6 297.4 C 535.7 298.4 535.8 305.5 535.8 306.6 C 535.8 307.6 535.7 313.9 535.7 318.8 C 535.7 318.9 535.4 325.3 535.3 325.6 C 535.3 325.6 534.8 332 534.8 332.2 C 534.8 332.3 534.3 337.7 533.7 343.3 C 533.6 344.2 533 350 532.4 356.9 C 532 361.5 530.8 373 530.1 389.3 C 529.8 397.8 529.1 416.3 530.7 449.2 C 530.8 450 530.8 450 530.8 450.1 C 530.8 450.6 530.8 451.2 530.7 451.8 C 530.6 452.3 530.2 455.2 527.4 457.3 C 526 458.3 524.7 458.7 524.4 458.7 C 524.4 458.7 522.7 459 522.7 459 C 522.2 459 521.6 459 521 458.9 C 520.5 458.8 517.6 458.4 515.5 455.6 C 514.5 454.2 514.2 452.9 514.1 452.6 C 513.9 452.1 513.9 451.5 513.8 450.9 C 513.8 450.9 513.4 442.6 513.1 434.1 C 512.9 427.7 512.2 405.6 513.4 383.8 C 513.9 374.2 514.7 365.6 515.7 355.7 C 515.8 355.4 516.3 350.5 517.1 344.6 Z M 517.1 344.6 "/><path d="M 528.9 393.2 C 528.3 393.7 527.8 394.4 527.2 394.9 C 526.9 395.1 526.5 395.1 526.1 395.2 C 525.9 395.2 524.9 395.4 523.8 394.9 C 523.3 394.7 522.9 394.5 522.6 394.2 C 521.8 393.5 521.2 392.6 520.4 391.9 L 519.9 392.3 C 519.7 391.4 519.1 390.6 518.9 389.7 C 518.7 389.3 518.7 388.8 518.7 388.3 C 518.7 385.4 520.4 383.7 520.7 383.4 C 520.9 383.3 521.4 382.7 522.4 382.1 C 524.1 381.2 528.8 379 537.7 375.7 C 555.8 369 570.6 364.8 575.7 363.4 C 582.6 361.6 588.2 360.4 589.3 360.2 C 596 358.8 606.9 356.8 614.7 358 C 617.6 358.5 622.5 359.7 625.4 364 C 626.7 365.8 627.3 368.2 626.7 370.9 C 626.1 373.8 623.9 378.7 615.5 395.5 C 608.5 409.5 586.5 451.8 572.3 484 C 567.7 494.4 562.8 506.4 559.7 516.4 C 557.7 523 557 526.9 556.8 529.2 C 557.5 528.9 558.4 528.5 559.5 528 C 559.7 527.9 559.7 527.9 561.5 527.1 C 565.2 525.2 569.1 523 570.5 522.2 C 574.9 519.8 579 517.5 580.6 516.7 C 584.1 514.8 591.7 510.9 599.7 507.2 C 600.7 506.7 606.8 504.1 613 501.8 C 619.6 499.3 623.8 498 625.2 497.6 C 625.2 497.6 625.6 497.4 625.7 497.4 C 626.2 497.4 626.7 497.2 627.3 497.3 C 627.5 497.3 628.9 497.3 630 498.4 C 630.1 498.5 630.8 499.1 630.8 499.6 C 630.9 500.1 631.1 500.7 631.1 501.2 C 631.1 501.7 631 502.2 630.8 502.7 C 630.6 503.1 630.3 503.6 630 503.9 C 629.9 504 629.6 504.3 628.3 505 C 625.3 506.5 617.3 510.6 606 518 C 604.6 518.9 600.2 521.6 589.1 529.3 C 587.4 530.5 587.4 530.5 585.6 531.7 C 579.1 536.1 579.1 536.1 576.8 537.6 C 572.7 540.2 569.5 542 568.1 542.7 C 563.2 545.2 556.5 548 550.2 546.7 C 545.9 545.8 540.4 542.2 539.7 533.2 C 539.2 525.8 541.3 511.5 559.5 471 C 571.1 445.3 583.6 420.9 600.2 388.5 C 601.6 385.7 605 379.3 607.5 374.1 C 606.2 374.1 604.5 374.2 602.5 374.5 C 596.2 375.2 589 376.7 587.9 376.9 C 586.3 377.3 579.1 378.8 569.2 381.5 C 553.3 385.7 536.2 391.4 530.3 393.9 C 529.9 394.1 529.6 394.2 529.5 394.3 Z M 529 393.2 L 529.4 393.7 L 529 393.2 C 529 393.2 529 393.2 529 393.2 Z M 529 393.2 "/><path d="M 895.4 554.1 C 893 554.5 890.6 554.8 888.1 555.1 C 872 556.9 853.1 554.5 829.4 551.8 C 794.8 547.8 747.2 542.6 679.3 547.5 C 672.5 548 642 550.2 601.1 556.7 C 549.5 564.9 433.9 591.7 353.6 601.1 C 291.3 608.3 269 603.2 260.2 593.4 C 256 588.8 253.2 580.9 258.9 570 C 260.1 567.8 261.8 564.9 266.5 560.6 C 278.2 549.9 301.7 538.2 334.1 528.1 C 391 510.2 455.9 502.1 491.4 498.4 C 556.7 491.5 618.2 490.2 641.4 489.7 C 643.4 489.7 645.3 489.7 647.1 489.6 C 679.2 480.5 726.7 470.8 772.7 466.7 C 792.8 464.8 808.8 464.6 811.9 464.5 C 836.8 464.1 876.6 465.5 907.6 478.4 C 912.7 480.6 924 485.7 933.8 494.4 C 948 507.1 948.4 521.5 940.5 532.3 C 935.1 539.6 926.4 545 916.1 548.8 C 930.2 551.5 947.6 554.2 968.9 556.6 C 970.1 556.7 975 557.1 975.5 557.2 C 976.6 557.3 976.7 557.3 976.7 557.3 C 977.5 558.2 976.8 558.6 977.6 559.5 C 978.3 558.8 978.7 558 979.4 557.3 C 979.5 557.2 979.7 557.3 979.8 557.4 C 979.9 557.5 980.1 557.7 980.1 557.9 C 980.2 559.1 980.1 560.3 980.2 561.5 L 981.3 561.6 C 980.7 562.4 980.5 563.4 979.9 564.2 C 979.6 564.6 979.1 564.8 978.6 564.9 C 978.1 565.1 977.6 565.1 977.1 565.1 C 977.1 565.1 972.6 564.7 969.3 564.4 C 962 563.7 930.9 561.3 898.7 554.8 C 897.6 554.6 896.5 554.3 895.4 554.1 Z M 608.8 504.6 C 599.4 504.9 589.1 505.4 578.2 506 C 540.1 508 479 512.5 417.9 523.4 C 324.1 540.2 284.1 563 274.4 574.2 C 273.5 575.2 273.1 575.9 272.9 576.1 C 272.7 576.5 270.9 579.6 271 581.8 C 271 582.4 271.1 583.1 272.9 584.3 C 277.6 587.4 287.9 588.3 289 588.5 C 334.6 593.1 439.2 572.3 514.3 557.2 C 553.7 549.3 579.8 544 601.1 540.6 C 675.8 528.9 733.5 528.1 779.9 531.1 C 803.4 532.7 822.8 535.1 839.2 537.1 C 809.8 525.3 790.7 513.9 747.3 507.7 C 737 506.2 721.8 504.6 698 503.7 C 690.3 503.4 676.6 503.1 653.6 503.4 C 651.8 503.4 645.4 503.5 635.8 503.7 C 629.2 505.8 625.9 507.1 624.9 507.5 C 624.9 507.5 624.9 507.5 624.9 507.5 C 621.6 508.8 616.3 511.2 614.8 512.1 L 614.7 512 C 614.2 512.2 613.7 512.6 613.1 512.8 C 612.5 512.9 611.8 512.9 611.2 512.8 C 611 512.7 609.8 512.5 608.8 511.5 C 608 510.9 607.7 510.1 607.7 510 C 607.1 508.7 607.3 507.4 607.4 507.2 C 607.4 507 607.6 505.7 608.8 504.6 Z M 879.7 540.1 C 882.9 540 885.1 539.8 886.6 539.6 C 886.6 539.6 886.6 539.6 886.6 539.6 C 890.4 539.2 911.5 536.9 923.7 527.6 C 930.6 522.4 930.5 517.9 930.5 516.6 C 930.2 511.5 925.4 507 923.6 505.3 C 918.3 500.7 905.5 490.4 876.2 483.9 C 837.5 475.2 791.5 477.9 766.6 480 C 740.5 482.2 715.1 485.9 693 490.1 C 707.3 490.6 716 491.4 717.1 491.5 C 724 492 744.3 493.7 764.2 497.9 C 795.4 504.5 813.2 513.7 835.5 523.6 C 846.5 528.5 860.9 534.6 879.7 540.1 Z M 614.8 512 L 614.8 512 L 614.8 512 C 614.8 512 614.8 512 614.8 512 Z M 614.8 512 "/><path d="M 647.9 390.9 C 648 395.1 648.2 402 648.9 412.6 C 648.9 413.2 649 415.6 649.3 421.7 C 649.4 422.3 649.5 425.6 649.9 432.7 C 650 433.1 650.2 437.7 650.6 444.7 C 650.6 444.9 650.6 445.1 650.7 445.3 C 650.8 446.4 650.9 446.4 650.8 447.4 C 650.8 447.8 650.6 450 648.6 451.8 C 647.7 452.6 646.7 453 646.5 453.1 C 646.3 453.1 645.2 453.5 643.9 453.4 C 643.5 453.4 641.3 453.2 639.6 451.2 C 638.7 450.3 638.4 449.3 638.3 449.1 C 638.2 448.7 638.1 448.2 638 447.8 C 637.9 447.4 638 447.4 637.9 447 C 637.8 446.6 637.2 443.4 636.2 437.8 C 635.8 435.8 635.5 434.1 634.5 427.7 C 633.9 424 633.8 422.9 633.7 422.5 C 633.1 417.8 632.7 414.1 632.6 413.9 C 632.2 409.1 631.6 401.4 631.2 392 C 631.2 391.7 631 386 631 378.1 C 631 366 631.4 356.1 631.8 348.7 C 632.4 337.6 633.3 323.9 634 313.8 C 634 313 634.1 312.2 634.1 311.5 C 634.3 310.1 634.4 308.8 634.5 307.5 C 634.6 306.7 634.6 306.7 634.9 304.2 C 635.1 302.9 635.1 302.9 635.4 300.9 C 636.5 293.1 636.6 292.6 636.6 292.3 L 638.7 279.7 C 638.9 278.3 638.8 278.3 638.9 278.2 C 639.3 275.8 641.2 274.7 641.5 274.6 C 641.7 274.5 642.6 273.9 643.8 273.8 C 645.1 273.6 646 273.9 646.2 273.9 C 648.4 274.6 649.5 276.4 649.7 276.7 C 650.3 277.7 650.6 278.7 650.6 278.9 C 650.6 279 650.7 279.6 650.8 280.5 C 650.8 282.4 651.2 293.2 651.2 293.4 C 651.2 294.3 651.3 303.3 651.3 303.4 L 651.2 308.3 L 651.1 312.6 C 651 314.1 649.2 338.4 648.4 356.1 C 647.6 375.5 647.8 385.3 647.9 390.9 Z M 647.9 390.9 "/><path d="M 629.4 473.8 C 629.7 474.2 629.9 474.6 630 475 C 630.2 475.4 630.2 475.8 630.2 476.2 C 630.4 478.6 629.1 480.2 628.9 480.5 C 628.6 480.8 627.3 482.4 624.8 482.6 C 622.3 482.8 620.7 481.5 620.4 481.3 C 619 480.1 618.2 478.2 618.1 477.9 C 615.8 472.4 619.1 466.8 620.7 464.3 C 631.3 447.7 668.9 420.6 698.8 395.9 C 708.9 387.5 722.8 375.4 727.1 367.9 C 727.2 367.8 727.3 367.6 727.4 367.5 C 725 367.1 719.8 366.7 709.1 368.3 C 706 368.7 693.5 370.8 676.7 372.9 C 646.8 376.7 638.4 376 635.9 375.8 C 630.9 375.3 628.4 373.9 626.7 372.2 C 623.5 368.9 622.7 363 627.7 358.5 C 630.7 355.9 636.2 353 648.7 348.3 C 659.6 342 681.4 329 697.3 318.1 C 697.7 317.9 701.3 315.4 705.2 312.6 C 698.5 311.3 690.5 309.5 682.1 306.7 C 681.6 306.5 677.2 304.9 672.3 302.8 C 671.2 302.3 669.3 301.5 665.4 299.5 C 664.8 299.1 660.5 296.8 657.1 294.6 C 653.5 292.2 645.6 286.8 637.6 278.4 C 637.1 277.8 635.3 275.9 634.1 274.3 C 628.5 267.4 625.1 261.6 622.7 257 C 622.6 256.7 622.5 256.7 621.6 255.2 L 623.1 253.6 C 622.4 253.4 621.7 253.5 621 253.3 C 620.8 253.2 620.6 253 620.5 252.9 C 620.4 252.7 620.3 252.5 620.3 252.3 C 620.4 252.1 620.4 251.8 620.6 251.7 C 621.4 250.8 622.5 250.1 623.4 249.2 L 622.9 248.3 C 623.5 248.2 624 247.8 624.6 247.7 C 625.2 247.6 625.8 247.6 626.4 247.7 C 626.6 247.8 627.8 248.1 628.7 249.1 C 628.9 249.3 629.1 249.6 629.3 249.8 C 629.4 249.9 630.4 251.7 630.7 252 C 632.7 254.8 637.9 261.9 646.5 268.9 C 647.7 269.8 653.8 275.3 664.2 280.8 C 664.4 280.9 666.9 282.2 668.1 282.8 C 672.4 284.9 675.5 286.1 677.5 287 C 682.5 289 686.1 290.1 688 290.7 C 703.4 295.8 717.2 297.3 721.2 297.8 C 728.2 298.6 731.5 304.3 730.4 309.7 C 729.5 314.3 725.5 318.8 714 327.1 C 708.2 331.3 700.9 336.1 690.3 342.7 C 680.3 348.9 670 354.9 663.4 358.8 C 675.2 357.7 689.6 355.9 704.3 353.8 C 723.7 351 734.2 352.1 739.5 357.7 C 740.9 359.2 745.1 364.6 740.6 373.6 C 735.8 382.8 722.7 394.7 703.1 410.2 C 681.1 427.7 649.7 450.3 635.9 464.9 C 630.5 470.6 629.6 473.1 629.4 473.8 Z M 629 472.9 C 629 472.9 629 472.9 629 472.9 L 629 472.9 C 629 472.9 629 472.9 629 472.9 Z M 629 472.9 "/><path d="M 583.1 315.9 C 574.3 310.4 568.5 307.3 558.7 301.8 C 550 297 549.4 296.6 547.4 295.4 C 545 294 541.9 292.1 541 291.5 C 537.1 289 534.9 287.4 533.7 286.5 C 533.4 286.3 531.7 285 530.7 284.3 C 529.5 283.3 524.6 279.5 520 274.8 C 519.4 274.2 517.2 271.8 515.1 269.1 C 511.1 263.9 509.3 260.1 509 259.6 C 508.9 259.5 508.4 258.8 508.4 258.7 C 508.3 258.4 508.1 258.2 508 257.9 C 507.5 256.6 507.8 255.4 507.8 255.2 C 507.9 255 508.1 253.9 509.1 252.9 C 509.8 252.3 510.6 252 510.7 252 C 512 251.5 513.1 251.8 513.3 251.8 C 513.5 251.9 514.7 252.1 515.6 253.1 C 516.1 253.6 516.1 253.6 516.4 254.2 C 516.7 254.6 516.7 254.6 517 255 C 521.8 261 526.9 264.6 528.2 265.7 C 534.1 270.3 540.4 273.7 541.9 274.5 C 545.5 276.6 548.1 277.9 549.7 278.8 C 553.4 280.8 554.9 281.5 557.6 283 C 565.1 286.9 570.1 289.4 578.9 294.2 C 592 301.4 596.5 304.7 596.8 304.9 C 603.2 309.5 612.7 317.7 612.6 329.1 C 612.4 340.8 602 348.7 596.3 352.6 C 580.3 363.4 552.9 372.9 525.9 383.1 C 525.7 383.2 525.1 383.4 524.2 383.6 C 523.7 383.7 520.8 384.1 518 382.1 C 516.6 381.1 515.8 380 515.7 379.7 C 515.7 379.7 514.9 378.2 514.9 378.2 C 514.8 377.7 514.6 377.1 514.5 376.6 C 514.4 376.1 513.9 373.2 515.9 370.3 C 516.9 368.9 518.1 368.2 518.3 368 C 518.8 367.7 519.3 367.5 519.9 367.3 C 520.3 367.1 537.5 360.7 545.9 357.5 C 564 350.5 586.4 341.4 593.8 332.6 C 596.1 329.8 595.7 328.4 595.5 327.8 C 595.2 326.7 594.3 325.1 592.5 323.2 C 589.2 319.7 584.5 316.8 583.1 315.9 Z M 583.1 315.9 "/><path d="M 775.9 301.9 C 776.3 300 776.7 298.7 777 297.9 C 778.3 294.1 779.8 291.8 780.5 290.9 C 787.6 281 798.3 282.3 799.9 282.5 C 801.5 282.7 807.1 283.3 814.6 287.8 C 818.4 290.1 821.7 293 822.2 293.5 C 824 295.1 833.7 303.7 837.7 315.7 C 839.4 320.9 843.5 335.2 842.2 357.1 C 840.4 388.2 829 420.6 810.3 439.3 C 807.5 442.1 800.1 449.2 789.5 453 C 771.6 459.3 743.8 445.9 737.1 413 C 735.1 403.1 734.9 391.3 737.7 377.3 C 737.9 376.6 738.5 373.9 739.2 371.1 C 740.5 366.4 741.8 362.4 744 356.7 C 744.5 355.2 748.3 345.4 756.2 331.5 C 757.6 329 759.5 325.8 763.2 320.1 C 767.5 313.4 772.3 306.7 775.9 301.9 Z M 775.6 326.3 C 774 329.1 772.5 332.1 770.9 335.2 C 769.5 337.9 764.8 347.1 760.7 358.5 C 760.2 359.8 758.4 364.5 756.4 372.1 C 755.7 374.7 755 377.4 754.1 381.9 C 747.2 418.7 765.1 435.4 777.9 437.3 C 781.3 437.8 783.4 437.1 783.9 436.9 C 786.9 435.8 799.1 431.3 810.3 410.9 C 821.1 391.3 826.9 364.3 825.2 340.5 C 824.5 329.8 822.4 323.2 821.7 320.9 C 821.3 319.7 821 318.9 820.3 317.6 L 820.3 317.6 C 819.9 316.8 818.2 313.2 814.4 308.9 C 810.4 304.5 806.8 302.2 806 301.7 C 803.7 300.1 800.4 298.2 797 298 L 797 298 C 794.9 297.8 793.2 298.2 791.4 300.9 C 790.4 302.5 786.9 308 787.1 324.8 C 787.2 327.3 787.1 336.2 789.5 352.5 L 789.6 353.2 C 789.6 353.4 789.6 353.4 789.9 354.8 L 788 355.8 C 788.8 356.3 789.8 356.4 790.6 356.9 C 790.7 356.9 790.7 357.2 790.7 357.3 C 790.6 357.5 790.5 357.6 790.3 357.7 C 789.2 358.2 788 358.5 786.9 359 L 787.2 360 C 786.2 359.7 785.2 359.9 784.2 359.5 C 783.8 359.3 783.4 358.9 783.2 358.5 C 782.9 358.1 782.7 357.6 782.5 357.1 C 782.5 357.1 782.1 355.1 782 354.8 C 779 344.6 776.8 335.1 775.6 326.3 Z M 775.6 326.3 "/><path d="M 916.8 517.5 C 916.7 516.6 916.7 516.6 916.7 516.4 C 915.6 512.9 914.1 508.8 911.2 502.5 C 910.9 502 910.6 501 906.9 493 C 905.1 488.9 905.1 488.9 904.4 487.2 C 901.8 481.1 901.7 480.8 901.5 480.2 C 900.2 477 899.3 474.6 898.9 473.6 C 898.4 472.2 895.1 462.3 894.1 459 C 890.1 446 887.8 437.2 887.7 436.7 C 881.3 412.7 873.8 379.6 866 330.5 C 866 330.5 865.3 325.1 865.1 323.4 C 864.5 317.9 864.5 317.9 863.9 312.4 C 863.2 304 863.1 302.7 863 301.9 C 862.2 291.3 861.7 283.8 861.7 283.8 C 861.8 283.4 861.7 283 861.8 282.6 C 861.8 282.2 862.1 280.1 863.9 278.5 C 864.8 277.7 865.6 277.4 865.8 277.3 C 866.1 277.2 867.5 276.7 869.4 277.2 C 869.7 277.3 871.8 277.9 873 280 C 873.1 280.3 873.3 280.7 873.4 281 C 873.5 281.1 875 289 877.3 299.8 C 877.8 302.1 878.4 305.2 880.3 314.6 C 880.4 314.9 880.8 316.8 881.5 320.8 C 881.8 322.2 881.8 322.2 882.7 326.9 C 883 328.6 883.2 330.7 884.6 338.8 C 892.7 387.4 900.3 418.5 905.6 437.8 C 906.9 442.9 907.5 445.1 910.3 454.8 C 910.5 455.3 911.9 460.3 914.2 468 C 914.4 468.7 914.9 470.3 916.3 475.3 C 916.5 476 916.7 476.7 918.2 482.5 C 918.6 483.9 918.6 483.9 919.5 487.6 C 921.5 496.2 922 498.4 922.1 499 C 922.2 499.2 922.8 502.8 923.1 505.3 C 924 511.7 924 514.8 924.1 515.4 C 924.1 515.4 924.2 516.7 924.2 516.7 C 924.2 517.2 924.3 517.7 924.1 518.2 C 923.9 519.1 923.6 519.4 923.5 519.4 C 922.4 520.4 922.1 519.9 921 520.9 L 920.9 519.8 C 919.7 519.7 918.5 519.9 917.3 519.8 C 917.1 519.8 916.9 519.7 916.8 519.6 C 916.8 519.4 916.7 519.3 916.8 519.2 C 917.4 518.5 918.3 518.1 918.9 517.4 Z M 916.8 517.5 "/><path d="M 989.9 245.4 C 990.2 246.1 991 246.4 991.4 247.1 C 991.5 247.3 991.1 247.5 991 247.7 C 990.9 248 989.1 252.2 988.9 252.5 C 985.8 259.6 983.7 264.7 983.6 264.9 C 983.4 265.5 980.2 272.3 976.2 281.9 C 976 282.5 974.7 285.4 972.4 290.5 C 971.9 291.9 971 293.8 968.4 299.5 C 968.2 300 965.3 306.2 961.5 315.2 C 960.6 317.3 957.3 324.6 953.2 335.4 C 951.7 339.3 944.8 356.9 938.8 379 C 932.6 401.7 926.4 431 924.6 470.2 C 924.6 470.6 924.3 475.5 924 485.5 C 924 487.1 923.7 495.1 923.7 505.8 C 923.7 513.9 923.8 520.4 923.8 520.4 C 923.8 520.8 923.8 521.1 923.8 521.5 C 923.7 521.8 923.5 523.5 921.8 524.8 C 921 525.4 920.1 525.6 920 525.6 C 919 525.9 918.1 525.8 918 525.7 C 916 525.4 914.9 524 914.7 523.7 C 914.1 522.9 913.8 522.1 913.8 521.9 C 913.7 521.6 913.7 521.3 913.6 520.9 C 913.6 520.9 913.2 516.4 912.9 510.7 C 912.4 503.1 911.8 493.9 911.6 482.4 C 911.6 482.1 911.5 474.4 911.6 468.8 C 912.2 440.4 915.2 411.5 922.7 380 C 924.1 373.9 926.9 363.1 930.3 352.1 C 935.3 336.1 940 324.4 941.1 321.6 C 944.4 313.1 946.7 308.1 947.2 306.9 C 947.7 305.8 950.2 300 953.7 292.7 C 953.8 292.4 957.4 285.4 958.3 283.6 C 961 278.7 962.9 275.5 963 275.2 C 964 273.7 967.7 267.4 972.8 259.5 C 973.5 258.4 977.3 252.9 978.6 251 C 982 246.3 983.9 243.7 983.9 243.6 C 984 243.5 984 243.5 984.6 242.4 C 985 241.6 985.6 241.2 985.7 241.1 C 986.6 240.5 987 240.5 987.1 240.4 C 988.7 240.4 988.7 241 990.2 240.9 L 989.7 241.8 C 990.6 242.6 991.7 243.2 992.6 244 C 992.7 244.2 992.8 244.4 992.8 244.6 C 992.8 244.7 992.8 244.9 992.6 245 C 992.5 245.2 992.3 245.3 992.1 245.3 C 991.4 245.4 990.6 245.3 989.9 245.4 Z M 989.9 245.4 "/><path d="M 789.4 368.8 C 791.2 368.8 792.8 370.6 792.8 373 C 792.8 375.3 791.2 377.2 789.4 377.2 C 787.5 377.2 786 375.3 786 373 C 786 370.6 787.5 368.8 789.4 368.8 Z M 789.4 368.8 "/><path d="M 786 373 C 786 373 786 373 786 373 C 786 370.6 787.5 368.8 789.4 368.8 C 791.2 368.8 792.7 370.6 792.8 372.9 C 792.4 372.9 791.9 373 791.3 373 C 791.8 373 792.3 373 792.8 373 C 792.8 375.3 791.2 377.2 789.4 377.2 C 787.5 377.2 786 375.3 786 373 C 786.4 373 786.9 373 787.3 373 Z M 789.4 374.4 L 789.4 374.4 L 789.4 374.4 L 789.4 375.8 L 789.4 375.8 L 789.4 374.8 Z M 789.4 374.8 L 789.4 374.9 C 789.4 374.7 789.4 374.6 789.4 374.5 Z M 789.4 374.5 L 789.4 374.3 C 789.4 374.3 789.4 374.4 789.4 374.4 L 789.4 374.4 C 789.4 374.4 789.4 374.5 789.4 374.5 Z M 789.4 372.3 L 789.4 372.5 L 789.4 372.5 L 789.4 372.3 Z M 789.4 372.3 L 789.4 372.3 L 789.4 372.3 Z M 789.4 372.3 L 789.4 372.2 L 789.4 372.2 L 789.4 372.3 Z M 789.3 371.7 L 789.3 371.7 Z M 789.4 371.6 L 789.3 371.6 L 789.3 371.7 L 789.3 371.7 C 789.4 371.6 789.4 371.6 789.4 371.6 Z M 789.4 371.5 L 789.3 370.7 C 789.3 371.2 789.3 371.4 789.4 371.5 Z M 789.4 373 L 789.4 373.6 L 789.4 373.6 L 789.4 373.5 L 789.4 373 Z M 789.4 371.7 L 789.4 371.6 L 789.4 371.6 C 789.4 371.6 789.4 371.6 789.4 371.7 Z M 789.4 372 L 789.4 372 Z M 789.4 374.3 L 789.4 374.2 L 789.4 374.2 L 789.4 374.2 Z M 789.4 374.1 L 789.4 373.6 L 789.4 373.6 L 789.4 374.1 Z M 789.4 372.7 L 789.4 373 L 789.4 373 L 789.4 372.5 L 789.4 372.5 L 789.4 372.3 L 789.4 372.7 Z M 789.4 372.2 L 789.4 372 L 789.4 372 L 789.4 372.2 Z M 789.4 372.2 "/><path d="M 870.7 290.4 C 871.2 290.6 871.6 290.6 872.1 290.8 C 872.5 291 874.7 291.8 875.8 294.4 C 876.4 295.7 876.4 296.8 876.4 297 C 876.5 297.5 876.4 297.9 876.4 298.4 C 876.3 299 872.5 320.8 868 352.3 C 862.9 388.4 861.1 406.7 855.7 428.1 C 853.4 437 850.9 445.1 847.5 454.8 C 847.4 455.2 847.3 455.5 845.5 460 C 845.5 460 843.4 464.8 842.1 467.4 C 841.8 468.2 838.2 475.9 837.8 476.5 C 837.6 476.8 836.5 478.5 834.1 479.1 C 833 479.3 832.1 479.2 831.9 479.2 C 831.5 479.1 829.4 478.8 828 476.7 C 826.6 474.8 826.9 472.8 827 472.4 C 827 472.4 827 472.4 827.8 469.7 C 829.2 464.8 829.1 464.8 830.5 460 C 831.6 456.1 831.6 456.1 832.1 454.4 C 833.1 451 833.2 450.5 833.4 449.9 C 837.8 437.1 840.3 427.9 841.9 421.5 C 848.3 395.6 849.5 374.2 859.5 315.1 C 859.6 314.3 861.1 305.8 862.8 296.1 C 862.9 295.4 862.9 295.4 863.2 294.7 C 863.3 294.3 864.2 292.1 866.8 290.9 C 868 290.4 869.1 290.3 869.4 290.3 Z M 870.7 290.4 "/></g></symbol></svg>
+
+<nav class="nav" aria-label="Capítulos">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Inicio"><svg class="tag" viewBox="0 0 813 386"><use href="#tag"/></svg></a>
+    <ul>
+      <li><a href="#evolucion">Evolución</a></li>
+      <li><a href="#plataforma">Plataforma</a></li>
+      <li><a href="#logo">Logo</a></li>
+      <li><a href="#color">Color</a></li>
+      <li><a href="#tipografia">Tipografía</a></li>
+      <li><a href="#aplicaciones">Aplicaciones</a></li>
+      <li><a href="#manual">Cómo armar el manual</a></li>
+      <li><a href="#portafolio">Portafolio</a></li>
+      <li><a href="#clientes">Clientes</a></li>
+      <li><a href="#relanzamiento">Relanzamiento</a></li>
+      <li><a href="#contenido">Contenido</a></li>
+      <li><a href="#ventas">Ventas</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="inicio">
+  <div class="wrap">
+    <div class="meta">
+      <span class="mono">Manual de identidad · v1.0 · Diciembre 2026</span>
+      <span class="mono">Ibagué, Tolima · Estampado DTF</span>
+    </div>
+    <div class="logo" role="img" aria-label="Logotipo KARBON, tag a mano alzada">
+      <svg class="tag" viewBox="0 0 813 386"><use href="#tag"/></svg>
+    </div>
+    <div class="sub">
+      <div><b>Antes</b><span>GrafStyles, 2025</span></div>
+      <div><b>Ahora</b><span>KARBON. Misma calle, nombre propio</span></div>
+      <div><b>Qué hacemos</b><span>Ropa urbana estampada en DTF desde graffiti original</span></div>
+      <div><b>Este documento</b><span>Manual de marca, ejemplos de portafolio y plan de relanzamiento en Instagram y TikTok</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 01 EVOLUCIÓN ============ -->
+<section id="evolucion" class="band-gris">
+  <div class="wrap">
+    <div class="chap">
+      <div class="num">Capítulo<b>01</b></div>
+      <div>
+        <h2>De GrafStyles a KARBON</h2>
+        <p class="lead">KARBON no borra GrafStyles: es la actualización de la misma marca. Conserva la raíz (graffiti, hip-hop, diseño vectorial, DTF) y corrige lo que la auditoría encontró: un nombre difícil de leer y escribir, una corona genérica y un logo que no se reproduce bien en pequeño.</p>
+      </div>
+    </div>
+
+    <div class="evo">
+      <div class="side">
+        <span class="mono muted">Versión 1 · 2025</span>
+        <div class="oldlogo">GRAFS<span style="opacity:.35">T</span>YLES</div>
+        <p class="muted" style="font-size:.9rem">Itálica deportiva + corona flotante. Se leía "GRAFSIYLES".</p>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="side">
+        <span class="mono muted">Versión 2 · 2026</span>
+        <div style="width:min(320px,100%)"><svg class="tag" viewBox="0 0 813 386" role="img" aria-label="KARBON"><use href="#tag"/></svg></div>
+        <p class="muted" style="font-size:.9rem">Tag hecho a mano. Una palabra, seis letras, se lee igual en español e inglés.</p>
+      </div>
+    </div>
+
+    <div class="grid g3" style="margin-top:28px">
+      <div class="panel">
+        <h4>Qué se queda</h4>
+        <ul class="clean">
+          <li>La causa: llevar el graffiti colombiano a la ropa.</li>
+          <li>El método: boceto, vector en Illustrator, DTF.</li>
+          <li>Las colecciones ya diseñadas ("A world full of streets", "Marginale Morale").</li>
+          <li>Los seguidores y el historial de las cuentas.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4>Qué cambia</h4>
+        <ul class="clean">
+          <li>Nombre: una sola palabra, una sola forma de escribirla.</li>
+          <li>Logo: tag real en vez de tipografía comercial.</li>
+          <li>Paleta: de negro solo a cuatro colores con reglas.</li>
+          <li>Comunicación: de "marca" a personas, proceso y precio.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4>Cómo se conecta con la marca anterior</h4>
+        <ul class="clean">
+          <li>Bio durante 90 días: "KARBON (antes GrafStyles)".</li>
+          <li>Sello de origen "EST. GRAFSTYLES · IBG" en la etiqueta interior.</li>
+          <li>La corona pasa a ser un detalle de archivo, no el logo.</li>
+          <li>Relato: "el carbón es el primer trazo de todo graffiti".</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin:48px 0 16px">Problemas de la auditoría y cómo los resuelve KARBON</h3>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Ref.</th><th>Problema en GrafStyles</th><th>Respuesta en KARBON</th></tr></thead>
+        <tbody>
+          <tr><td>1 · N4</td><td>La "T" se leía como "I"; pronunciación incierta.</td><td>KARBON se pronuncia igual en cualquier idioma. Secundario KRBN en palo seco para máxima lectura.</td></tr>
+          <tr><td>N1</td><td>Tres escrituras: Grafstyles, Graf Styles, GRAFSTYLES.</td><td>Una sola: <b>KARBON</b> en mayúsculas en textos. El tag es la versión dibujada, no otra escritura.</td></tr>
+          <tr><td>4</td><td>Tipografía sin carácter graffiti.</td><td>El logo principal es un tag dibujado a mano: la marca muestra el oficio.</td></tr>
+          <tr><td>2 · 6 · 8 · N6</td><td>Corona descentrada, ambigua y repetida en el rubro.</td><td>Se retira del logo. Queda como sello de archivo en etiquetas.</td></tr>
+          <tr><td>3 · 7</td><td>Trazos finísimos que se pierden en pequeño.</td><td>Trazo de grosor constante. Debajo de 70 mm se usa KRBN (ver tamaños mínimos).</td></tr>
+          <tr><td>11</td><td>Solo existía en negro.</td><td>Versiones positiva, negativa, sobre Noche y sobre Brasa.</td></tr>
+          <tr><td>10</td><td>Solo PNG sin orden.</td><td>Entregables vectoriales con convención de nombres (capítulo 07).</td></tr>
+          <tr><td>N5</td><td>Nombre en inglés sin raíz local.</td><td>"Karbon" viene de carbón. Lemas en español y jerga local.</td></tr>
+          <tr><td>N3</td><td>Sin registro de marca.</td><td>Consultar antecedentes en la SIC (clases 25 y 40) antes de imprimir etiquetas.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 PLATAFORMA ============ -->
+<section id="plataforma" class="band-dark">
+  <div class="wrap">
+    <div class="chap">
+      <div class="num">Capítulo<b>02</b></div>
+      <div>
+        <h2>Plataforma de marca</h2>
+        <p class="lead">Antes del logo va la idea. Esto es lo que la marca dice, cómo lo dice y a quién.</p>
+      </div>
+    </div>
+
+    <p class="quote">El carbón es el primer trazo de todo graffiti. <span class="hl">Bajo presión, se vuelve diamante.</span></p>
+
+    <div class="grid g3" style="margin-top:40px">
+      <div class="panel">
+        <span class="mono hl">Propósito</span>
+        <p>Convertir el arte de la calle de Ibagué en ropa que la gente quiera usar, y abrirle camino a los artistas que la pintan.</p>
+      </div>
+      <div class="panel">
+        <span class="mono hl">Misión</span>
+        <p>Diseñar y estampar en DTF prendas urbanas con graffiti original vectorizado, en tirajes cortos, con calidad que aguante el uso diario.</p>
+      </div>
+      <div class="panel">
+        <span class="mono hl">Visión a 3 años</span>
+        <p>Ser la marca urbana de referencia en el Tolima, con 4 drops al año, 2 colaboraciones con artistas locales por año y venta en otras tres ciudades.</p>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-top:20px">
+      <div class="panel">
+        <span class="mono hl">Personalidad</span>
+        <div class="grid g2" style="gap:12px">
+          <div><h4>Callejera</h4><p class="muted" style="font-size:.9rem">Habla como la gente del parche, sin tono corporativo.</p></div>
+          <div><h4>Hecha a mano</h4><p class="muted" style="font-size:.9rem">Muestra el boceto, el error, el proceso.</p></div>
+          <div><h4>Orgullosa de lo local</h4><p class="muted" style="font-size:.9rem">Ibagué, el Tolima y su escena aparecen con nombre propio.</p></div>
+          <div><h4>Directa</h4><p class="muted" style="font-size:.9rem">Precio visible, tallas claras, cómo comprar en una línea.</p></div>
+        </div>
+      </div>
+      <div class="panel">
+        <span class="mono hl">Tono de voz</span>
+        <div class="tbl" style="background:transparent;border-color:#2A2A2A">
+          <table style="color:var(--cal)">
+            <thead><tr><th style="background:#1E1E1E;color:#ccc">Sí</th><th style="background:#1E1E1E;color:#ccc">No</th></tr></thead>
+            <tbody>
+              <tr><td style="border-color:#2A2A2A;font-family:var(--f-body);white-space:normal">"Drop 00 sale el viernes. 30 piezas. $89.000."</td><td style="border-color:#2A2A2A">"Descubre nuestra exclusiva colección premium."</td></tr>
+              <tr><td style="border-color:#2A2A2A;font-family:var(--f-body);white-space:normal">"Este muro está en la 15 con 5ª. Lo pintó @artista."</td><td style="border-color:#2A2A2A">"Inspirado en el arte urbano."</td></tr>
+              <tr><td style="border-color:#2A2A2A;font-family:var(--f-body);white-space:normal">"¿Cuál imprimimos? Vota en historias."</td><td style="border-color:#2A2A2A">"Síguenos para más contenido."</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g4" style="margin-top:20px">
+      <div class="panel"><span class="mono muted">Lema principal</span><p class="tagline">Del muro a tu piel</p></div>
+      <div class="panel"><span class="mono muted">Para drops</span><p class="tagline">Hecho a presión</p></div>
+      <div class="panel"><span class="mono muted">Para comunidad</span><p class="tagline">Tinta de calle</p></div>
+      <div class="panel"><span class="mono muted">Local</span><p class="tagline">Desde el Tolima pa'l mundo</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 LOGO ============ -->
+<section id="logo">
+  <div class="wrap">
+    <div class="chap">
+      <div class="num">Capítulo<b>03</b></div>
+      <div>
+        <h2>Sistema de logotipo</h2>
+        <p class="lead">Tres piezas que trabajan juntas: el tag para cuando hay espacio, KRBN para cuando no lo hay, y un monograma para avatares y etiquetas.</p>
+      </div>
+    </div>
+
+    <div class="lockups">
+      <div class="tile" style="background:var(--ceniza);aspect-ratio:auto;min-height:320px">
+        <div style="width:100%;max-width:520px"><svg class="tag" viewBox="0 0 813 386" role="img" aria-label="Logo principal KARBON"><use href="#tag"/></svg></div>
+        <div class="cap"><span class="mono">A · Principal · tag</span><span class="mono muted">Prendas, portadas, piezas grandes</span></div>
+      </div>
+      <div class="grid" style="grid-template-rows:1fr 1fr">
+        <div class="tile" style="background:var(--carbon);color:var(--cal);aspect-ratio:auto;min-height:150px">
+          <span class="krbn" style="font-size:clamp(2.8rem,6vw,4.6rem)">KRBN</span>
+          <div class="cap"><span class="mono">B · Secundario</span><span class="mono" style="opacity:.6">Etiquetas, mangas, web</span></div>
+        </div>
+        <div class="tile" style="background:var(--noche);color:var(--cal);aspect-ratio:auto;min-height:150px">
+          <div style="width:84px;height:84px;border-radius:50%;background:var(--cal);color:var(--carbon);display:grid;place-items:center"><span class="stack" style="font-size:1.55rem">KR<br>BN</span></div>
+          <div class="cap"><span class="mono">C · Monograma · propuesta</span><span class="mono" style="opacity:.6">Avatar, sticker, cuello</span></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin:48px 0 16px">Versiones de color</h3>
+    <div class="versions">
+      <div style="background:var(--cal)"><svg class="tag" viewBox="0 0 813 386" style="color:var(--carbon)"><use href="#tag"/></svg><span class="cap mono">Positivo</span></div>
+      <div style="background:var(--carbon)"><svg class="tag" viewBox="0 0 813 386" style="color:var(--cal)"><use href="#tag"/></svg><span class="cap mono" style="color:#aaa">Negativo</span></div>
+      <div style="background:var(--noche)"><svg class="tag" viewBox="0 0 813 386" style="color:var(--cal)"><use href="#tag"/></svg><span class="cap mono" style="color:#C9D0EC">Sobre Noche</span></div>
+      <div style="background:var(--brasa)"><svg class="tag" viewBox="0 0 813 386" style="color:var(--carbon)"><use href="#tag"/></svg><span class="cap mono">Sobre Brasa</span></div>
+    </div>
+    <p class="muted" style="margin-top:12px;font-size:.9rem">El tag va siempre en un solo color plano: carbón o cal. Nunca naranja sobre azul ni azul sobre negro: pierde lectura y se ve como otra marca.</p>
+
+    <div class="grid g2" style="margin-top:48px;align-items:start">
+      <div style="display:grid;gap:14px">
+        <h3>Zona de respeto</h3>
+        <p class="muted">Alrededor del tag deja libre, como mínimo, la altura de la letra "O" del logo (medida <b>x</b>). Para KRBN, la altura de la letra "K". Nada de texto, bordes de foto ni otros logos dentro de esa zona.</p>
+        <div class="clear">
+          <span class="x" style="top:14px;left:50%;transform:translateX(-50%)">x</span>
+          <span class="x" style="bottom:14px;left:50%;transform:translateX(-50%)">x</span>
+          <span class="x" style="left:16px;top:50%;transform:translateY(-50%)">x</span>
+          <span class="x" style="right:16px;top:50%;transform:translateY(-50%)">x</span>
+          <div class="inner"><svg class="tag" viewBox="0 0 813 386"><use href="#tag"/></svg></div>
+        </div>
+      </div>
+      <div style="display:grid;gap:14px">
+        <h3>Tamaños mínimos</h3>
+        <p class="muted">El trazo del tag mide cerca del 1 % del ancho del logo. Para que el DTF no se pele ni se rellenen los huecos, el trazo impreso no debe bajar de 0,7 mm.</p>
+        <div class="tbl">
+          <table>
+            <thead><tr><th>Pieza</th><th>Impreso / DTF</th><th>Pantalla</th></tr></thead>
+            <tbody>
+              <tr><td>Tag</td><td>70 mm de ancho</td><td>120 px</td></tr>
+              <tr><td>KRBN</td><td>15 mm de ancho</td><td>40 px</td></tr>
+              <tr><td>Monograma</td><td>10 mm</td><td>24 px</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mono muted" style="font-size:.7rem">Validar con una prueba real de DTF sobre algodón antes de producir el drop.</p>
+        <div style="display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:6px">
+          <div style="width:180px"><svg class="tag" viewBox="0 0 813 386"><use href="#tag"/></svg><span class="mono muted" style="font-size:.65rem">Tag ≥ 70 mm</span></div>
+          <div><span class="krbn" style="font-size:2rem">KRBN</span><br><span class="mono muted" style="font-size:.65rem">≥ 15 mm</span></div>
+          <div><span class="krbn" style="font-size:1rem">KRBN</span><br><span class="mono muted" style="font-size:.65rem">Etiqueta</span></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin:48px 0 16px">Usos incorrectos</h3>
+    <div class="dont">
+      <figure><div class="art"><svg class="tag" viewBox="0 0 813 386" style="transform:scaleX(1.5)"><use href="#tag"/></svg></div><figcaption>No estirar ni deformar.</figcaption></figure>
+      <figure><div class="art"><svg class="tag" viewBox="0 0 813 386" style="transform:rotate(-18deg)"><use href="#tag"/></svg></div><figcaption>No rotar. El tag ya tiene su inclinación.</figcaption></figure>
+      <figure><div class="art" style="background:var(--noche)"><svg class="tag" viewBox="0 0 813 386" style="color:var(--brasa)"><use href="#tag"/></svg></div><figcaption>No usar naranja sobre azul.</figcaption></figure>
+      <figure><div class="art"><svg class="tag" viewBox="0 0 813 386" style="color:var(--cal);filter:drop-shadow(0 0 1.5px #000) drop-shadow(0 0 1.5px #000) drop-shadow(4px 4px 0 var(--brasa))"><use href="#tag"/></svg></div><figcaption>No agregar contornos, sombras ni efectos.</figcaption></figure>
+      <figure><div class="art"><span style="font-family:'Brush Script MT',cursive;font-size:2.6rem">Karbon</span></div><figcaption>No reescribir el tag con una fuente.</figcaption></figure>
+      <figure><div class="art" style="background:repeating-linear-gradient(60deg,#6b6b6b 0 10px,#9a9a9a 10px 20px,#3d3d3d 20px 28px)"><svg class="tag" viewBox="0 0 813 386" style="color:var(--carbon)"><use href="#tag"/></svg></div><figcaption>No poner sobre fondos con mucho ruido.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 COLOR ============ -->
+<section id="color" class="band-gris">
+  <div class="wrap">
+    <div class="chap">
+      <div class="num">Capítulo<b>04</b></div>
+      <div>
+        <h2>Color</h2>
+        <p class="lead">Tu paleta se mantiene. Le damos nombres propios de la marca, una proporción de uso y las correcciones técnicas que faltaban.</p>
+      </div>
+    </div>
+
+    <div class="swatches">
+      <div class="sw" style="background:var(--carbon);color:var(--cal)">
+        <div class="name">Carbón</div>
+        <dl><dt>HEX</dt><dd>#000000</dd><dt>RGB</dt><dd>0, 0, 0</dd><dt>CMYK</dt><dd>0, 0, 0, 100</dd><dt>Uso</dt><dd>Prendas, logo, texto</dd></dl>
+      </div>
+      <div class="sw" style="background:var(--cal);color:var(--carbon)">
+        <div class="name">Cal</div>
+        <dl><dt>HEX</dt><dd>#FFFFFF</dd><dt>RGB</dt><dd>255, 255, 255</dd><dt>CMYK</dt><dd>0, 0, 0, 0</dd><dt>Uso</dt><dd>Prendas, fondos</dd></dl>
+      </div>
+      <div class="sw" style="background:var(--noche);color:var(--cal)">
+        <div class="name">Noche</div>
+        <dl><dt>HEX</dt><dd>#142875</dd><dt>RGB</dt><dd>20, 40, 117</dd><dt>CMYK</dt><dd>83, 66, 0, 54</dd><dt>Uso</dt><dd>Fondos, empaque</dd></dl>
+      </div>
+      <div class="sw" style="background:var(--brasa);color:var(--carbon)">
+        <div class="name">Brasa</div>
+        <dl><dt>HEX</dt><dd>#FF6B35</dd><dt>RGB</dt><dd>255, 107, 53</dd><dt>CMYK</dt><dd>0, 58, 79, 0</dd><dt>Uso</dt><dd>Acentos, precios</dd></dl>
+      </div>
+    </div>
+
+    <div style="margin-top:14px;display:grid;gap:6px">
+      <span class="mono muted">Proporción de uso en una pieza</span>
+      <div class="ratio" role="img" aria-label="Carbón 50 por ciento, Cal 30, Noche 12, Brasa 8">
+        <span style="width:50%;background:var(--carbon)"></span><span style="width:30%;background:var(--cal)"></span><span style="width:12%;background:var(--noche)"></span><span style="width:8%;background:var(--brasa)"></span>
+      </div>
+      <div class="mono muted" style="display:flex;gap:16px;flex-wrap:wrap;font-size:.68rem"><span>Carbón 50 %</span><span>Cal 30 %</span><span>Noche 12 %</span><span>Brasa 8 %</span></div>
+    </div>
+
+    <div class="grid g2" style="margin-top:32px">
+      <div class="fixnote">
+        <h4>Correcciones a tu página de paleta</h4>
+        <ul class="clean" style="font-size:.93rem">
+          <li>El CMYK del blanco y el del negro estaban invertidos. Blanco es 0, 0, 0, 0 y negro es 0, 0, 0, 100.</li>
+          <li>El HEX del azul decía "#14287": le falta un dígito. Es <b>#142875</b>.</li>
+          <li>Ortografía: arándano, naranja, packaging.</li>
+          <li>Para fondos negros grandes en impresión offset usa negro enriquecido 60, 40, 40, 100. En DTF basta el negro del archivo.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4>¿Qué comunica la paleta?</h4>
+        <p style="font-size:.93rem"><b>Carbón</b> es el trazo, la tinta y la fuerza: el nombre hecho color. <b>Cal</b> es el muro limpio antes del graffiti. <b>Noche</b> es la ciudad cuando sale el writer: calma, confianza, misterio. <b>Brasa</b> es el carbón encendido y el chorro de spray: energía, urgencia, la chispa que llama la atención.</p>
+        <p class="muted" style="font-size:.88rem">Juntos cuentan la historia de la marca: un trazo oscuro sobre un muro claro, de noche, con algo que arde.</p>
+      </div>
+    </div>
+
+    <h3 style="margin:40px 0 14px">Combinaciones permitidas y su contraste</h3>
+    <div class="contrast">
+      <div style="background:var(--cal);color:var(--carbon);border:1px solid var(--linea)">Carbón / Cal<small>21 : 1 · cualquier tamaño</small></div>
+      <div style="background:var(--noche);color:var(--cal)">Cal / Noche<small>13 : 1 · cualquier tamaño</small></div>
+      <div style="background:var(--brasa);color:var(--carbon)">Carbón / Brasa<small>7,4 : 1 · cualquier tamaño</small></div>
+      <div style="background:var(--noche);color:var(--brasa)">Brasa / Noche<small>4,7 : 1 · solo títulos</small></div>
+    </div>
+    <p class="muted" style="margin-top:10px;font-size:.9rem">Evita texto Brasa sobre Cal (2,8 : 1): no se lee en el celular a pleno sol. Úsalo solo en bloques de color o cifras muy grandes.</p>
+  </div>
+</section>
+
+<!-- ============ 05 TIPOGRAFÍA ============ -->
+<section id="tipografia">
+  <div class="wrap">
+    <div class="chap">
+      <div class="num">Capítulo<b>05</b></div>
+      <div>
+        <h2>Tipografía</h2>
+        <p class="lead">Tu borrador ya usa una condensada estilo Oswald. La formalizamos y le sumamos una fuente de lectura para captions, precios y fichas técnicas. Las tres son gratuitas (Google Fonts), así que no hay problema de licencia.</p>
+      </div>
+    </div>
+    <div class="specimen">
+      <div class="panel">
+        <span class="mono muted">Titulares · Oswald Bold</span>
+        <div class="big" style="font-family:var(--f-display);font-weight:700">AaBb</div>
+        <p style="font-family:var(--f-display);font-weight:700;text-transform:uppercase;font-size:1.4rem;line-height:1.1">Drop 00 · Edición Carbón</p>
+        <p class="muted" style="font-size:.88rem">Siempre en mayúsculas. Interletrado 0 a +2 %. También para KRBN.</p>
+      </div>
+      <div class="panel">
+        <span class="mono muted">Texto · Archivo Regular / Bold</span>
+        <div class="big" style="font-family:var(--f-body)">AaBb</div>
+        <p>Camiseta oversize en algodón 240 g. Estampado DTF de 28 × 35 cm.</p>
+        <p class="muted" style="font-size:.88rem">Captions, descripciones, web, fichas de producto.</p>
+      </div>
+      <div class="panel">
+        <span class="mono muted">Datos · IBM Plex Mono</span>
+        <div class="big" style="font-family:var(--f-mono);font-size:3.6rem">0123</div>
+        <p class="mono" style="text-transform:none;letter-spacing:0;font-size:.95rem">KRBN-D00-TEE-NEG-M</p>
+        <p class="muted" style="font-size:.88rem">Referencias, tallas, precios en etiquetas, numeración de piezas (07/30).</p>
+      </div>
+    </div>
+    <div class="scale" style="margin-top:28px">
+      <div><span class="mono muted">H1 · 72</span><span style="font-family:var(--f-display);font-weight:700;font-size:clamp(2rem,5vw,4.5rem);line-height:1;text-transform:uppercase">Hecho a presión</span></div>
+      <div><span class="mono muted">H2 · 40</span><span style="font-family:var(--f-display);font-weight:700;font-size:clamp(1.6rem,3vw,2.5rem);line-height:1;text-transform:uppercase">Del muro a tu piel</span></div>
+      <div><span class="mono muted">H3 · 24</span><span style="font-family:var(--f-display);font-weight:600;font-size:1.5rem;text-transform:uppercase">Tallas S a XXL</span></div>
+      <div><span class="mono muted">Texto · 16</span><span>Cada diseño nace de un muro real de Ibagué y se vectoriza a mano antes de estamparse.</span></div>
+      <div><span class="mono muted">Nota · 12</span><span class="mono" style="font-size:.75rem">Lavar al revés · agua fría · no planchar sobre el estampado</span></div>
+    </div>
+    <p class="muted" style="margin-top:18px;font-size:.9rem">El tag no es una fuente: es un dibujo. Nunca escribas otras palabras imitándolo. Para frases tipo graffiti en las prendas, encarga lettering original a un artista (y dale crédito).</p>
+  </div>
+</section>
+
+<!-- ============ 06 APLICACIONES ============ -->
+<section id="aplicaciones" class="band-dark">
+  <div class="wrap">
+    <div class="chap">
+      <div class="num">Capítulo<b>06</b></div>
+      <div>
+        <h2>Aplicaciones</h2>
+        <p class="lead">Ejemplos de cómo se ve la marca en el producto y en el punto de contacto. Son bocetos de dirección para que los lleves a mockups reales en Figma o Photoshop.</p>
+      </div>
+    </div>
+
+    <div class="mock">
+      <figure>
+        <div class="stage" style="background:#1B1B1B">
+          <svg class="tee" viewBox="0 0 300 320" aria-hidden="true">
+            <path d="M98 22 L58 34 L8 82 L42 128 L70 110 L70 304 L230 304 L230 110 L258 128 L292 82 L242 34 L202 22 Q150 58 98 22 Z" fill="#0B0B0B" stroke="#333" stroke-width="2"/>
+            <svg x="100" y="74" width="100" height="48" viewBox="0 0 813 386"><use href="#tag" style="color:#FFFFFF"/></svg>
+          </svg>
+        </div>
+        <figcaption><b>Camiseta · frente</b>Tag en el pecho izquierdo, 90 mm de ancho, blanco sobre negro.</figcaption>
+      </figure>
+      <figure>
+        <div class="stage" style="background:#1B1B1B">
+          <svg class="tee" viewBox="0 0 300 320" aria-hidden="true">
+            <path d="M98 22 L58 34 L8 82 L42 128 L70 110 L70 304 L230 304 L230 110 L258 128 L292 82 L242 34 L202 22 Q150 40 98 22 Z" fill="#F2F2EE" stroke="#999" stroke-width="2"/>
+            <svg x="82" y="78" width="136" height="66" viewBox="0 0 813 386"><use href="#tag" style="color:#0B0B0B"/></svg>
+            <text x="150" y="182" text-anchor="middle" font-family="Oswald,Arial Narrow,sans-serif" font-weight="700" font-size="22" fill="#FF6B35" letter-spacing="1">DEL MURO A TU PIEL</text>
+            <text x="150" y="202" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="8" fill="#0B0B0B">DROP 00 · 07/30 · IBAGUÉ</text>
+          </svg>
+        </div>
+        <figcaption><b>Camiseta · espalda</b>Pieza grande DTF a color: tag + lema + numeración del drop.</figcaption>
+      </figure>
+      <figure>
+        <div class="stage" style="background:var(--ceniza)">
+          <div class="label">
+            <span class="krbn" style="font-size:2.2rem">KRBN</span>
+            <div style="display:grid;gap:2px;border-left:1px solid #444;padding-left:10px">
+              <span class="mono" style="font-size:.55rem">Est. GrafStyles</span>
+              <span class="mono" style="font-size:.55rem;opacity:.7">IBG · COL · M</span>
+              <svg viewBox="0 0 40 20" width="26" aria-hidden="true"><path d="M2 18 L6 4 L13 12 L20 2 L27 12 L34 4 L38 18 Z" fill="#FF6B35"/></svg>
+            </div>
+          </div>
+        </div>
+        <figcaption><b>Etiqueta tejida de cuello</b>Aquí vive la corona: sello de origen que conecta con GrafStyles.</figcaption>
+      </figure>
+      <figure>
+        <div class="stage" style="background:#1B1B1B">
+          <div class="hang">
+            <span class="mono" style="font-size:.55rem;padding-top:20%">Drop 00</span>
+            <div style="display:grid;place-items:center"><svg class="tag" viewBox="0 0 813 386" style="color:var(--carbon)"><use href="#tag"/></svg></div>
+            <div style="display:grid;gap:2px"><span class="mono" style="font-size:.5rem">Pieza 07 / 30</span><span style="font-family:var(--f-display);font-weight:700;font-size:1.1rem">$89.000</span></div>
+          </div>
+        </div>
+        <figcaption><b>Hang tag numerado</b>Escasez visible: cada prenda dice cuántas existen.</figcaption>
+      </figure>
+      <figure>
+        <div class="stage" style="background:var(--ceniza)">
+          <div class="bag"><svg class="tag" viewBox="0 0 813 386"><use href="#tag"/></svg></div>
+        </div>
+        <figcaption><b>Bolsa / empaque</b>Noche con tag en cal. Por dentro, una tarjeta con QR al Instagram.</figcaption>
+      </figure>
+      <figure>
+        <div class="stage" style="background:var(--brasa)">
+          <div class="sticker"><span class="stack" style="font-size:2.4rem">KR<br>BN</span></div>
+        </div>
+        <figcaption><b>Sticker de regalo</b>Monograma en cada pedido: la gente lo pega en la calle y hace publicidad gratis.</figcaption>
+      </figure>
+    </div>
+
+    <h3 style="margin:56px 0 16px">Perfil de Instagram actualizado</h3>
+    <div class="grid g2" style="align-items:center">
+      <div class="phone" style="aspect-ratio:9/15">
+        <div class="scr" style="padding:14px;gap:10px;color:var(--carbon)">
+          <div style="display:flex;gap:14px;align-items:center">
+            <div style="width:64px;height:64px;border-radius:50%;background:var(--carbon);color:var(--cal);display:grid;place-items:center;flex:none;box-shadow:0 0 0 2px var(--cal),0 0 0 4px var(--brasa)"><span class="stack" style="font-size:1.1rem">KR<br>BN</span></div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;text-align:center;flex:1;font-size:.7rem"><div><b>48</b><br>posts</div><div><b>—</b><br>seguidores</div><div><b>—</b><br>seguidos</div></div>
+          </div>
+          <div style="font-size:.72rem;line-height:1.45">
+            <b>KARBON · Ropa urbana</b><br>
+            Graffiti de Ibagué estampado en DTF 🔥<br>
+            Drop 00 · 30 piezas · viernes 7 pm<br>
+            Envíos a toda Colombia · Pedidos por DM<br>
+            <span style="color:var(--noche)">(antes @GrafStyles)</span><br>
+            <span style="color:var(--noche)">wa.me/57XXXXXXXXXX</span>
+          </div>
+          <div style="display:flex;gap:10px;justify-content:space-between">
+            <div style="display:grid;justify-items:center;gap:3px;font-size:.6rem"><span style="width:40px;height:40px;border-radius:50%;background:var(--brasa);display:block;box-shadow:0 0 0 2px #ddd"></span>Drop 00</div>
+            <div style="display:grid;justify-items:center;gap:3px;font-size:.6rem"><span style="width:40px;height:40px;border-radius:50%;background:var(--noche);display:block;box-shadow:0 0 0 2px #ddd"></span>Tallas</div>
+            <div style="display:grid;justify-items:center;gap:3px;font-size:.6rem"><span style="width:40px;height:40px;border-radius:50%;background:var(--carbon);display:block;box-shadow:0 0 0 2px #ddd"></span>Proceso</div>
+            <div style="display:grid;justify-items:center;gap:3px;font-size:.6rem"><span style="width:40px;height:40px;border-radius:50%;background:#bbb;display:block;box-shadow:0 0 0 2px #ddd"></span>Clientes</div>
+            <div style="display:grid;justify-items:center;gap:3px;font-size:.6rem"><span style="width:40px;height:40px;border-radius:50%;background:var(--carbon);display:block;box-shadow:0 0 0 2px #ddd"></span>Pedidos</div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px;flex:1;min-height:0">
+            <div style="background:var(--carbon);display:grid;place-items:center;padding:12%"><svg class="tag" viewBox="0 0 813 386" style="color:var(--cal)"><use href="#tag"/></svg></div>
+            <div style="background:var(--brasa);display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:.9rem;text-align:center;line-height:1">DROP<br>00</div>
+            <div style="background:#777"></div>
+            <div style="background:#999"></div>
+            <div style="background:var(--noche);display:grid;place-items:center;color:var(--cal);font-family:var(--f-display);font-size:.7rem;text-align:center;padding:6px;line-height:1.05">POR QUÉ<br>CAMBIAMOS</div>
+            <div style="background:#555"></div>
+            <div style="background:#bbb"></div>
+            <div style="background:var(--carbon);display:grid;place-items:center;color:var(--cal);font-family:var(--f-display);font-size:.7rem">KRBN</div>
+            <div style="background:#888"></div>
+          </div>
+        </div>
+      </div>
+      <div style="display:grid;gap:14px">
+        <ul class="clean">
+          <li><b>Avatar:</b> el monograma KR/BN, no el tag completo. A 110 px el tag no se lee; el monograma sí.</li>
+          <li><b>Nombre visible:</b> "KARBON · Ropa urbana". La palabra "ropa urbana" hace que aparezcas en búsquedas.</li>
+          <li><b>Bio en 4 líneas:</b> qué vendes, de dónde, el próximo drop y cómo comprar. Sin frases abstractas.</li>
+          <li><b>Destacadas</b> que responden lo que la gente pregunta por DM: tallas, precios, envíos, clientes reales.</li>
+          <li><b>Grilla:</b> alterna foto de persona con prenda, pieza gráfica de color y proceso. Nunca tres mockups seguidos.</li>
+          <li><b>Usuario:</b> revisa disponibilidad de @karbon.co, @karbon.ibg o @somoskarbon. Cambiar el usuario conserva seguidores; avisa con una historia fija.</li>
+        </ul>
+        <p class="mono muted" style="font-size:.7rem">Los guiones (—) son espacios para tus cifras reales. No pude ver tus cuentas: el análisis de redes de este documento se basa en tu presentación.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 CÓMO ARMAR EL MANUAL ============ -->
+<section id="manual">
+  <div class="wrap">
+    <div class="chap">
+      <div class="num">Capítulo<b>07</b></div>
+      <div>
+        <h2>Cómo construir el manual como profesional</h2>
+        <p class="lead">Tu archivo de Figma tiene 8 páginas. Un manual completo para una marca pequeña tiene entre 20 y 30. Esta es la estructura estándar y en qué punto está el tuyo.</p>
+      </div>
+    </div>
+
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Sección</th><th>Qué debe tener</th><th>Tu borrador</th></tr></thead>
+        <tbody>
+          <tr><td>00 Portada</td><td>Logo, nombre del documento, versión y fecha.</td><td><span class="pill no">Falta</span></td></tr>
+          <tr><td>01 Índice</td><td>Capítulos con número de página.</td><td><span class="pill no">Falta</span></td></tr>
+          <tr><td>02 La marca</td><td>Historia GrafStyles → KARBON, propósito, misión, visión, valores, tono.</td><td><span class="pill no">Falta</span></td></tr>
+          <tr><td>03 Logo principal</td><td>Tag con explicación del concepto.</td><td><span class="pill ok">Hecho</span></td></tr>
+          <tr><td>04 Logo secundario</td><td>KRBN y cuándo usar cada uno.</td><td><span class="pill ok">Hecho</span></td></tr>
+          <tr><td>05 Construcción</td><td>Retícula sobre el logo, proporciones, medida "x".</td><td><span class="pill no">Falta</span></td></tr>
+          <tr><td>06 Zona de respeto</td><td>Diagrama con la medida "x" alrededor.</td><td><span class="pill no">Falta</span></td></tr>
+          <tr><td>07 Tamaños mínimos</td><td>Impreso (mm) y pantalla (px).</td><td><span class="pill fix">A medias</span></td></tr>
+          <tr><td>08 Versiones de color</td><td>Positivo, negativo, sobre colores de marca.</td><td><span class="pill ok">Hecho</span></td></tr>
+          <tr><td>09 Usos incorrectos</td><td>6 a 9 ejemplos tachados.</td><td><span class="pill no">Falta</span></td></tr>
+          <tr><td>10 Paleta</td><td>HEX, RGB, CMYK, Pantone de referencia, proporción.</td><td><span class="pill fix">Corregir</span></td></tr>
+          <tr><td>11 Significado del color</td><td>Qué comunica cada color.</td><td><span class="pill fix">Página vacía</span></td></tr>
+          <tr><td>12 Tipografía</td><td>Familias, pesos, jerarquía, ejemplo.</td><td><span class="pill no">Falta</span></td></tr>
+          <tr><td>13 Elementos gráficos</td><td>Texturas de spray, goteos, flechas del tag, patrones.</td><td><span class="pill no">Falta</span></td></tr>
+          <tr><td>14 Fotografía</td><td>Estilo de fotos: gente real, calle, luz dura, grano.</td><td><span class="pill no">Falta</span></td></tr>
+          <tr><td>15 Aplicaciones</td><td>Camisetas, etiquetas, hang tag, empaque, stickers.</td><td><span class="pill no">Falta</span></td></tr>
+          <tr><td>16 Redes sociales</td><td>Avatar, plantillas de post, carrusel, historia, reel.</td><td><span class="pill no">Falta</span></td></tr>
+          <tr><td>17 Archivos</td><td>Lista de entregables y convención de nombres.</td><td><span class="pill no">Falta</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid g3" style="margin-top:28px">
+      <div class="panel">
+        <h4>En Figma: la base</h4>
+        <ul class="clean" style="font-size:.92rem">
+          <li>Frames A4 horizontal (1190 × 842, igual que tu PDF actual).</li>
+          <li>Layout grid: 12 columnas, margen 64, medianil 24.</li>
+          <li>Crea <b>Color styles</b> (Carbón, Cal, Noche, Brasa) y <b>Text styles</b> (H1, H2, Texto, Nota). Nunca colores sueltos.</li>
+          <li>Un <b>componente</b> de encabezado con número de capítulo y página para que todas las hojas sean iguales.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4>En Figma: el ritmo</h4>
+        <ul class="clean" style="font-size:.92rem">
+          <li>Alterna páginas de apertura (fondo Carbón, número gigante) con páginas de contenido (fondo Cal).</li>
+          <li>Una idea por página. Si necesitas más de 60 palabras, divide la página.</li>
+          <li>Usa Auto Layout en las fichas de color para que el texto no se descuadre.</li>
+          <li>Exporta a PDF desde el menú de frames, en orden, con nombre <span class="mono" style="text-transform:none">KARBON_Manual_v1.0.pdf</span>.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4>Entregables y nombres</h4>
+        <ul class="clean" style="font-size:.88rem;font-family:var(--f-mono)">
+          <li>KRBN_logo-tag_positivo.svg</li>
+          <li>KRBN_logo-tag_negativo.svg</li>
+          <li>KRBN_logo-krbn_positivo.svg</li>
+          <li>KRBN_monograma_avatar_1080.png</li>
+          <li>KRBN_D00_tee-espalda_DTF.png (300 ppp, fondo transparente)</li>
+        </ul>
+        <p class="muted" style="font-size:.85rem">Formato: marca_pieza_versión. Sin espacios ni tildes.</p>
+      </div>
+    </div>
+
+    <h3 style="margin:44px 0 16px">Ejemplo de hojas del manual</h3>
+    <div class="pf">
+      <figure>
+        <div class="sheet" style="background:var(--carbon);color:var(--cal);padding:7%;display:grid;grid-template-rows:auto 1fr auto">
+          <span class="mono" style="font-size:.55rem;opacity:.7">KARBON · Manual de marca · 03</span>
+          <span style="font-family:var(--f-display);font-weight:700;font-size:4.2rem;line-height:1;align-self:end">03</span>
+          <span style="font-family:var(--f-display);font-weight:700;font-size:1.3rem;text-transform:uppercase">Logotipo</span>
+        </div>
+        <figcaption class="muted" style="font-size:.88rem"><b style="color:var(--carbon)">Apertura de capítulo.</b> Fondo carbón, número grande, una palabra.</figcaption>
+      </figure>
+      <figure>
+        <div class="sheet" style="padding:6%;display:grid;grid-template-columns:1fr 1.4fr;gap:8%">
+          <div style="display:grid;align-content:start;gap:6px">
+            <span class="mono" style="font-size:.5rem;color:var(--grafito)">03.2 · Zona de respeto</span>
+            <span style="font-family:var(--f-display);font-weight:700;font-size:1rem;text-transform:uppercase;line-height:1">Espacio libre alrededor</span>
+            <span style="font-size:.55rem;line-height:1.4;color:var(--grafito)">Mínimo la altura de la "O" del tag en los cuatro lados.</span>
+          </div>
+          <div style="border:1px dashed var(--brasa);display:grid;place-items:center;padding:14%"><svg class="tag" viewBox="0 0 813 386"><use href="#tag"/></svg></div>
+        </div>
+        <figcaption class="muted" style="font-size:.88rem"><b style="color:var(--carbon)">Página de norma.</b> Texto corto a la izquierda, diagrama grande a la derecha.</figcaption>
+      </figure>
+      <figure>
+        <div class="sheet" style="display:grid;grid-template-columns:repeat(4,1fr)">
+          <div style="background:#000;color:#fff;padding:10%;display:grid;align-content:end;font-family:var(--f-display);font-size:.7rem;text-transform:uppercase">Carbón</div>
+          <div style="background:#fff;padding:10%;display:grid;align-content:end;font-family:var(--f-display);font-size:.7rem;text-transform:uppercase;border-right:1px solid var(--linea)">Cal</div>
+          <div style="background:var(--noche);color:#fff;padding:10%;display:grid;align-content:end;font-family:var(--f-display);font-size:.7rem;text-transform:uppercase">Noche</div>
+          <div style="background:var(--brasa);padding:10%;display:grid;align-content:end;font-family:var(--f-display);font-size:.7rem;text-transform:uppercase">Brasa</div>
+        </div>
+        <figcaption class="muted" style="font-size:.88rem"><b style="color:var(--carbon)">Página de color.</b> Bloques a sangre, el ancho de cada uno sigue su proporción de uso.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 08 PORTAFOLIO ============ -->
+<section id="portafolio" class="band-gris">
+  <div class="wrap">
+    <div class="chap">
+      <div class="num">Capítulo<b>08</b></div>
+      <div>
+        <h2>El proyecto en tu portafolio</h2>
+        <p class="lead">Un rebranding con auditoría es la mejor pieza que puede tener un diseñador junior, porque muestra cómo piensas y no solo cómo dibujas. Así se presenta como caso de estudio en Behance o en un PDF de portafolio.</p>
+      </div>
+    </div>
+
+    <div class="grid g3">
+      <div class="panel"><span class="mono hl" style="color:var(--noche)">Lámina 1–2</span><h4>El reto</h4><p style="font-size:.92rem">"GrafStyles era una marca de ropa urbana en Ibagué con un logo que nadie sabía leer y cero ventas." Foto del logo viejo en una prenda real.</p></div>
+      <div class="panel"><span class="mono hl" style="color:var(--noche)">Lámina 3–4</span><h4>La auditoría</h4><p style="font-size:.92rem">Las 11 observaciones del logo y las 6 del nombre, numeradas sobre el logo. Es tu evidencia de criterio.</p></div>
+      <div class="panel"><span class="mono hl" style="color:var(--noche)">Lámina 5–6</span><h4>El proceso</h4><p style="font-size:.92rem">Bocetos a mano del tag (muchos), el elegido, la vectorización en Illustrator y el paso a KRBN. Muestra lo descartado.</p></div>
+      <div class="panel"><span class="mono hl" style="color:var(--noche)">Lámina 7–9</span><h4>El sistema</h4><p style="font-size:.92rem">Logo, monograma, color, tipografía. Las mismas páginas del manual, más grandes y con menos texto.</p></div>
+      <div class="panel"><span class="mono hl" style="color:var(--noche)">Lámina 10–13</span><h4>Aplicaciones</h4><p style="font-size:.92rem">Fotos de las camisetas reales en personas, etiqueta, empaque, perfil de Instagram. Mínimo una foto real, no solo mockups.</p></div>
+      <div class="panel"><span class="mono hl" style="color:var(--noche)">Lámina 14</span><h4>Resultados</h4><p style="font-size:.92rem">Cifras antes y después del relanzamiento: alcance, seguidores, ventas del drop. Aunque sean pequeñas, son reales.</p></div>
+    </div>
+
+    <h3 style="margin:44px 0 16px">Tres maneras de diagramar la lámina principal</h3>
+    <div class="pf">
+      <figure>
+        <div class="sheet" style="display:grid;grid-template-columns:1fr 1fr">
+          <div style="background:var(--ceniza);display:grid;place-items:center;padding:12%"><span class="oldlogo" style="font-size:1.2rem">GRAFSTYLES</span></div>
+          <div style="background:var(--carbon);display:grid;place-items:center;padding:12%"><svg class="tag" viewBox="0 0 813 386" style="color:#fff"><use href="#tag"/></svg></div>
+        </div>
+        <figcaption><b>Antes / después</b><br><span class="muted" style="font-size:.88rem">Dividida al centro. Ideal para la portada del caso.</span></figcaption>
+      </figure>
+      <figure>
+        <div class="sheet" style="background:var(--noche);display:grid;grid-template-rows:1fr auto;padding:6%;color:#fff">
+          <div style="display:grid;place-items:center"><svg viewBox="0 0 300 320" style="width:46%"><path d="M98 22 L58 34 L8 82 L42 128 L70 110 L70 304 L230 304 L230 110 L258 128 L292 82 L242 34 L202 22 Q150 40 98 22 Z" fill="#0B0B0B"/><svg x="90" y="90" width="120" height="58" viewBox="0 0 813 386"><use href="#tag" style="color:#fff"/></svg></svg></div>
+          <div style="display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:.5rem;letter-spacing:.06em;text-transform:uppercase"><span>KARBON · Drop 00</span><span>Rebranding 2026</span></div>
+        </div>
+        <figcaption><b>Producto heroico</b><br><span class="muted" style="font-size:.88rem">Una prenda centrada sobre color de marca, ficha mínima abajo.</span></figcaption>
+      </figure>
+      <figure>
+        <div class="sheet" style="display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:3px;background:#fff;padding:3px">
+          <div style="background:var(--carbon);grid-row:span 2;display:grid;place-items:center;padding:10%"><svg class="tag" viewBox="0 0 813 386" style="color:#fff"><use href="#tag"/></svg></div>
+          <div style="background:var(--brasa);display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:1.2rem">KRBN</div>
+          <div style="background:#9a9a96"></div>
+          <div style="background:#c7c7c2"></div>
+          <div style="background:var(--noche)"></div>
+        </div>
+        <figcaption><b>Mosaico</b><br><span class="muted" style="font-size:.88rem">Logo + fotos + color en retícula. Sirve como cierre del caso.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 09 CLIENTES ============ -->
+<section id="clientes">
+  <div class="wrap">
+    <div class="chap">
+      <div class="num">Capítulo<b>09</b></div>
+      <div>
+        <h2>Entender a quién le vendes</h2>
+        <p class="lead">Los buyer persona de tu presentación (una diseñadora nómada de 28 años y un CTO de 34 que compra por GitHub y Stack Overflow) no son quienes compran una camiseta urbana en Ibagué. Si el perfil está mal, todo el contenido le habla a nadie. Estos tres perfiles son un punto de partida para validar con tus propios datos.</p>
+      </div>
+    </div>
+
+    <div class="grid g3">
+      <div class="panel persona">
+        <span class="mono muted">Cliente variable · compra por impulso</span>
+        <h3>Santi, 19</h3>
+        <dl>
+          <dt>Quién</dt><dd>Estudiante de universidad pública en Ibagué. Skate, rap, freestyle.</dd>
+          <dt>Presupuesto</dt><dd>$50.000–$90.000 por prenda, ahorra para un drop.</dd>
+          <dt>Dónde está</dt><dd>TikTok y Reels, batallas de freestyle, eventos en la plaza.</dd>
+          <dt>Qué quiere</dt><dd>Verse diferente a lo que venden en el centro comercial. Que su parche le pregunte "¿dónde la compraste?".</dd>
+          <dt>Qué lo frena</dt><dd>No saber el precio, no confiar en pagar por adelantado, no tener su talla.</dd>
+          <dt>Le hablas con</dt><dd>Reels cortos, drops limitados, precio en el primer segundo.</dd>
+        </dl>
+      </div>
+      <div class="panel persona b">
+        <span class="mono muted">Cliente fijo · compra por afinidad</span>
+        <h3>Vale, 24</h3>
+        <dl>
+          <dt>Quién</dt><dd>Tatuadora o ilustradora. Sigue a writers y artistas locales.</dd>
+          <dt>Presupuesto</dt><dd>$90.000–$150.000 si siente que apoya a un artista.</dd>
+          <dt>Dónde está</dt><dd>Instagram (carruseles, historias), ferias de arte, cafés.</dd>
+          <dt>Qué quiere</dt><dd>Piezas con historia: quién pintó el muro, dónde está, cuántas hay.</dd>
+          <dt>Qué la frena</dt><dd>Diseños que parecen de plantilla. Mala calidad del estampado.</dd>
+          <dt>Le hablas con</dt><dd>Carruseles de proceso, colaboraciones, piezas numeradas.</dd>
+        </dl>
+      </div>
+      <div class="panel persona c">
+        <span class="mono muted">Cliente fijo · B2B</span>
+        <h3>El parche</h3>
+        <dl>
+          <dt>Quién</dt><dd>Crews de graffiti o rap, barberías, tiendas de skate, organizadores de eventos, equipos universitarios.</dd>
+          <dt>Pedido</dt><dd>10 a 40 prendas personalizadas, varias veces al año.</dd>
+          <dt>Dónde está</dt><dd>DM, WhatsApp, recomendación boca a boca.</dd>
+          <dt>Qué quiere</dt><dd>Su logo o arte bien vectorizado y estampado rápido, sin mínimos grandes.</dd>
+          <dt>Qué lo frena</dt><dd>Cotizaciones lentas, no ver ejemplos de trabajos anteriores.</dd>
+          <dt>Le hablas con</dt><dd>Destacada "Pedidos", portafolio de trabajos, cotización en 24 h.</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="fixnote" style="margin-top:24px">
+      <h4>Por qué el tercer perfil importa tanto</h4>
+      <p style="font-size:.95rem">El DTF permite estampar pocas unidades sin costo de plancha. Eso te deja vender <b>servicio de diseño + estampado</b> a grupos, además de tu propia colección. Los pedidos de grupo se repiten (cada evento, cada temporada) y son la forma más rápida de tener clientes fijos mientras la marca propia crece.</p>
+    </div>
+
+    <h3 style="margin:48px 0 16px">Cómo estudiar a tus clientes (sin presupuesto)</h3>
+    <div class="grid g4">
+      <div class="panel"><span class="mono hl" style="color:var(--noche)">Semana 1</span><h4>Encuestas en historias</h4><p style="font-size:.9rem">Sticker de encuesta: "¿Negra o blanca?", "¿Cuánto pagarías? 60k / 80k / 100k". Caja de preguntas: "¿Qué muro de Ibagué te gustaría en una camiseta?"</p></div>
+      <div class="panel"><span class="mono hl" style="color:var(--noche)">Semana 1–2</span><h4>10 conversaciones por DM</h4><p style="font-size:.9rem">Escribe a quien comentó o reaccionó. 3 preguntas: dónde compras ropa, cuánto pagas, qué te haría comprar aquí. Anota todo en una hoja.</p></div>
+      <div class="panel"><span class="mono hl" style="color:var(--noche)">Semana 2</span><h4>Espiar a la competencia</h4><p style="font-size:.9rem">En 3 marcas locales y 2 nacionales: qué posts tienen más comentarios, qué preguntan sus clientes, qué precios manejan.</p></div>
+      <div class="panel"><span class="mono hl" style="color:var(--noche)">Siempre</span><h4>Validar antes de imprimir</h4><p style="font-size:.9rem">Publica 3 diseños en mockup, pide votos y abre preventa del ganador. Imprimes solo lo que ya se vendió: cero inventario muerto.</p></div>
+    </div>
+
+    <h3 style="margin:48px 0 16px">Qué mirar en Instagram Insights cada semana</h3>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Métrica</th><th>Qué te dice</th><th>Ejemplo de lectura</th></tr></thead>
+        <tbody>
+          <tr><td>Alcance de no seguidores</td><td>Si el contenido sale de tu burbuja.</td><td>Si los reels llegan a más no seguidores que los posts, publica más reels.</td></tr>
+          <tr><td>Guardados</td><td>Contenido que la gente considera útil o deseable.</td><td>Un carrusel de tallas con muchos guardados: fíjalo en el perfil.</td></tr>
+          <tr><td>Compartidos</td><td>Lo que la gente le manda a un amigo ("mira esta").</td><td>Señal de intención de compra en grupo.</td></tr>
+          <tr><td>Visitas al perfil</td><td>Curiosidad por la marca después de un contenido.</td><td>Si suben pero no hay DMs, la bio no explica cómo comprar.</td></tr>
+          <tr><td>Clics en el enlace</td><td>Intención real de compra.</td><td>Compáralo con ventas: si hay clics y no ventas, falla el WhatsApp o el precio.</td></tr>
+          <tr><td>Mensajes (DM)</td><td>Ventas en camino.</td><td>Responde en menos de 1 hora; cada DM es un posible cliente.</td></tr>
+          <tr><td>Retención del reel</td><td>Si el inicio engancha.</td><td>Si la mayoría se va antes de 3 s, cambia el gancho, no el producto.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin:48px 0 16px">Autodiagnóstico de tus cuentas actuales</h3>
+    <p class="muted" style="margin-bottom:14px">Marca lo que tu Instagram y TikTok de GrafStyles ya cumplen. Se guarda en este navegador.</p>
+    <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+    <p class="mono muted" id="progtxt" style="margin:8px 0 12px;font-size:.7rem">0 de 12 cumplidos</p>
+    <div class="check" id="checklist">
+      <label><input type="checkbox" id="c1"><span>La bio dice qué vendo, de dónde soy y cómo comprar.</span><span class="mono muted">Perfil</span></label>
+      <label><input type="checkbox" id="c2"><span>El avatar se lee a tamaño pequeño.</span><span class="mono muted">Perfil</span></label>
+      <label><input type="checkbox" id="c3"><span>Tengo destacadas de tallas, precios, envíos y clientes.</span><span class="mono muted">Perfil</span></label>
+      <label><input type="checkbox" id="c4"><span>El precio aparece en cada publicación de producto.</span><span class="mono muted">Venta</span></label>
+      <label><input type="checkbox" id="c5"><span>Hay enlace directo a WhatsApp o catálogo.</span><span class="mono muted">Venta</span></label>
+      <label><input type="checkbox" id="c6"><span>Al menos la mitad de las fotos muestran personas usando la ropa.</span><span class="mono muted">Contenido</span></label>
+      <label><input type="checkbox" id="c7"><span>Muestro el proceso: boceto, vector, impresión.</span><span class="mono muted">Contenido</span></label>
+      <label><input type="checkbox" id="c8"><span>Publico al menos 3 reels o TikToks por semana.</span><span class="mono muted">Contenido</span></label>
+      <label><input type="checkbox" id="c9"><span>Subo historias todos los días.</span><span class="mono muted">Contenido</span></label>
+      <label><input type="checkbox" id="c10"><span>Respondo comentarios y DMs el mismo día.</span><span class="mono muted">Comunidad</span></label>
+      <label><input type="checkbox" id="c11"><span>He etiquetado o colaborado con artistas o marcas locales.</span><span class="mono muted">Comunidad</span></label>
+      <label><input type="checkbox" id="c12"><span>Reviso Insights cada semana y anoto los números.</span><span class="mono muted">Datos</span></label>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10 RELANZAMIENTO ============ -->
+<section id="relanzamiento" class="band-dark">
+  <div class="wrap">
+    <div class="chap">
+      <div class="num">Capítulo<b>10</b></div>
+      <div>
+        <h2>Relanzamiento: GrafStyles se actualiza</h2>
+        <p class="lead">Un cambio de marca es contenido. La gente quiere ver la historia: por qué cambias, cómo se hizo el nuevo logo y qué sale primero. Seis semanas, cinco fases.</p>
+      </div>
+    </div>
+    <div class="road">
+      <div>
+        <span class="when">Semanas 1–2</span>
+        <h3>Preparar</h3>
+        <ul>
+          <li>Archiva (no borres) los posts que no encajan con KARBON.</li>
+          <li>Diseña plantillas en Figma: post, carrusel, historia, portada de reel.</li>
+          <li>Fotografía el Drop 00 en personas y en la calle.</li>
+          <li>Abre WhatsApp Business con catálogo.</li>
+        </ul>
+      </div>
+      <div>
+        <span class="when">Semana 3</span>
+        <h3>Intriga</h3>
+        <ul>
+          <li>Historias: "GrafStyles está cambiando". Cuenta regresiva.</li>
+          <li>Reel: la corona vieja tachada con spray.</li>
+          <li>Encuesta: "¿Qué crees que viene?"</li>
+        </ul>
+      </div>
+      <div>
+        <span class="when">Día R</span>
+        <h3>Revelación</h3>
+        <ul>
+          <li>Cambias usuario, avatar y bio el mismo día.</li>
+          <li>Reel: time-lapse dibujando el tag KARBON a mano.</li>
+          <li>Carrusel: "Por qué ahora somos KARBON".</li>
+          <li>Live corto respondiendo preguntas.</li>
+        </ul>
+      </div>
+      <div>
+        <span class="when">Semanas 4–5</span>
+        <h3>Drop 00</h3>
+        <ul>
+          <li>Preventa de 30 piezas numeradas, 5 días.</li>
+          <li>Primeros 10 compradores: sticker + nombre en la historia.</li>
+          <li>Reels de unboxing y prueba de talla.</li>
+        </ul>
+      </div>
+      <div>
+        <span class="when">Semana 6 en adelante</span>
+        <h3>Comunidad</h3>
+        <ul>
+          <li>Reposta a cada cliente que te etiquete.</li>
+          <li>Abre la lista "Crew KARBON" con acceso anticipado.</li>
+          <li>Primera colaboración con un artista local.</li>
+          <li>Anuncia servicio de pedidos personalizados.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11 CONTENIDO ============ -->
+<section id="contenido">
+  <div class="wrap">
+    <div class="chap">
+      <div class="num">Capítulo<b>11</b></div>
+      <div>
+        <h2>Qué publicar en Instagram y TikTok</h2>
+        <p class="lead">Cinco temas que se repiten. La regla: por cada publicación que vende, cuatro que entretienen, enseñan o muestran gente.</p>
+      </div>
+    </div>
+
+    <div class="grid g4" style="grid-template-columns:repeat(5,minmax(0,1fr))" id="pilares">
+      <div class="panel"><span class="mono" style="color:var(--noche)">30 %</span><h4>Proceso</h4><p style="font-size:.88rem">Del boceto al vector al DTF. Lo que solo tú puedes mostrar.</p></div>
+      <div class="panel"><span class="mono" style="color:var(--noche)">25 %</span><h4>Calle</h4><p style="font-size:.88rem">Muros, artistas y lugares de Ibagué con nombre.</p></div>
+      <div class="panel"><span class="mono" style="color:var(--noche)">25 %</span><h4>Gente</h4><p style="font-size:.88rem">La ropa puesta en personas reales, no en mockups.</p></div>
+      <div class="panel"><span class="mono" style="color:var(--noche)">10 %</span><h4>Comunidad</h4><p style="font-size:.88rem">Clientes, reposts, votaciones, colaboraciones.</p></div>
+      <div class="panel" style="background:var(--brasa);border-color:var(--brasa)"><span class="mono">10 %</span><h4>Venta</h4><p style="font-size:.88rem">Drop, precio, tallas, cómo comprar.</p></div>
+    </div>
+    <style>@media (max-width:900px){#pilares{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media (max-width:520px){#pilares{grid-template-columns:1fr!important}}</style>
+
+    <h3 style="margin:48px 0 20px">Un ejemplo de cada formato</h3>
+    <div class="phones">
+      <!-- REEL -->
+      <div>
+        <div class="phone">
+          <div class="scr" style="background:#1a1a1a;color:#fff;justify-content:space-between">
+            <div style="padding:14px 12px;display:grid;gap:6px">
+              <span class="mono" style="font-size:.55rem;opacity:.7">Reel · 0:00–0:02</span>
+              <span style="font-family:var(--f-display);font-weight:700;font-size:1.5rem;line-height:1.02;text-transform:uppercase">Este muro de Ibagué ahora es una camiseta</span>
+            </div>
+            <div style="display:grid;place-items:center;padding:0 22%"><svg class="tag" viewBox="0 0 813 386" style="color:#fff"><use href="#tag"/></svg></div>
+            <div style="padding:12px;font-size:.68rem;line-height:1.4;background:linear-gradient(transparent,rgba(0,0,0,.8))">
+              <b>karbon.co</b> Del muro al DTF en 15 s. Drop 00 · 30 piezas · $89.000 🔥<br><span style="opacity:.7">#ropaurbana #ibague #graffiti #dtf</span>
+            </div>
+          </div>
+        </div>
+        <div class="ph-label"><b>Reel / TikTok</b><span class="muted">Muro real → boceto → vector → plancha → persona usándola. 15–20 s. Gancho con texto en pantalla en el primer segundo.</span></div>
+      </div>
+      <!-- CARRUSEL -->
+      <div>
+        <div class="phone">
+          <div class="scr">
+            <div class="hdr"><span class="av">KR<br>BN</span>karbon.co</div>
+            <div style="flex:1;background:var(--noche);color:#fff;display:grid;align-content:center;padding:16px;gap:10px">
+              <span class="mono" style="font-size:.55rem;opacity:.7">1 / 6</span>
+              <span style="font-family:var(--f-display);font-weight:700;font-size:1.6rem;line-height:1;text-transform:uppercase">Por qué GrafStyles ahora es <span style="color:var(--brasa)">KARBON</span></span>
+              <span style="font-size:.7rem;opacity:.8">Desliza →</span>
+            </div>
+            <div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="cap">Nadie sabía escribir nuestro nombre 😅 Te contamos el cambio en 6 slides.</div>
+          </div>
+        </div>
+        <div class="ph-label"><b>Carrusel</b><span class="muted">1 portada con promesa · 4 slides de contenido (nombre, logo, colores, qué sigue) · 1 de cierre con el drop y cómo comprar.</span></div>
+      </div>
+      <!-- POST -->
+      <div>
+        <div class="phone">
+          <div class="scr">
+            <div class="hdr"><span class="av">KR<br>BN</span>karbon.co</div>
+            <div style="flex:1;background:#8d8d88;position:relative;display:grid;place-items:end start;padding:12px">
+              <svg viewBox="0 0 300 320" style="position:absolute;inset:12% 18% auto;width:64%" aria-hidden="true"><path d="M98 22 L58 34 L8 82 L42 128 L70 110 L70 304 L230 304 L230 110 L258 128 L292 82 L242 34 L202 22 Q150 58 98 22 Z" fill="#0B0B0B"/><svg x="100" y="74" width="100" height="48" viewBox="0 0 813 386"><use href="#tag" style="color:#fff"/></svg></svg>
+              <span style="position:relative;background:var(--brasa);color:var(--carbon);font-family:var(--f-display);font-weight:700;padding:4px 8px;font-size:.95rem">$89.000</span>
+            </div>
+            <div class="cap"><b>karbon.co</b> Tee Carbón · oversize · algodón 240 g · S a XXL. Pídela por DM o WhatsApp (link en la bio).</div>
+          </div>
+        </div>
+        <div class="ph-label"><b>Post de producto</b><span class="muted">Foto en persona o en la calle, precio sobre la imagen, ficha corta y una sola instrucción de compra.</span></div>
+      </div>
+      <!-- HISTORIA -->
+      <div>
+        <div class="phone">
+          <div class="scr" style="background:var(--brasa);color:var(--carbon);justify-content:center;padding:18px;gap:14px">
+            <div class="bars"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+            <span class="mono" style="font-size:.6rem">Historia 3 de 4</span>
+            <span style="font-family:var(--f-display);font-weight:700;font-size:1.7rem;line-height:1;text-transform:uppercase">¿Cuál imprimimos para el Drop 01?</span>
+            <div style="background:#fff;border-radius:10px;padding:10px;display:grid;gap:6px;font-size:.75rem;font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.15)">
+              <div style="display:flex;justify-content:space-between;background:var(--ceniza);border-radius:6px;padding:8px"><span>Muro de la 15</span><span>62 %</span></div>
+              <div style="display:flex;justify-content:space-between;background:var(--ceniza);border-radius:6px;padding:8px"><span>Tren del Tolima</span><span>38 %</span></div>
+            </div>
+            <span style="font-size:.6rem;opacity:.75">Porcentajes de ejemplo</span>
+          </div>
+        </div>
+        <div class="ph-label"><b>Historias</b><span class="muted">Secuencia diaria de 4: qué estoy haciendo hoy → proceso → pregunta o encuesta → enlace o recordatorio del drop.</span></div>
+      </div>
+    </div>
+
+    <h3 style="margin:56px 0 16px">Banco de ideas listas para grabar</h3>
+    <div class="grid g2">
+      <div class="panel">
+        <h4>Reels y TikToks</h4>
+        <ul class="clean" style="font-size:.92rem">
+          <li><b>"Este muro ahora es una camiseta"</b>: muro real → prenda puesta. Serie semanal.</li>
+          <li><b>"Así se ve el DTF de cerca"</b>: la plancha saliendo de la prensa en cámara lenta. Muy satisfactorio de ver.</li>
+          <li><b>"Pregúntale a un writer"</b>: 3 preguntas a un artista de Ibagué frente a su muro.</li>
+          <li><b>"Outfit de 89 mil"</b>: arma un outfit completo alrededor de la camiseta.</li>
+          <li><b>"Dibujé tu nombre en tag"</b>: haces el tag de un seguidor que comentó. Genera comentarios.</li>
+          <li><b>"Preparando pedidos"</b>: empacar con sticker y nota escrita a mano.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4>Carruseles</h4>
+        <ul class="clean" style="font-size:.92rem">
+          <li><b>Guía de tallas</b> con fotos de personas de distintas contexturas y su talla.</li>
+          <li><b>"5 muros de Ibagué que tienes que conocer"</b>, con ubicación. Se guarda y se comparte.</li>
+          <li><b>"Del boceto al vector"</b>: 6 pasos de tu proceso en Illustrator.</li>
+          <li><b>"Cómo cuidar una camiseta DTF"</b>: lavado, secado, planchado.</li>
+          <li><b>Antes y después del rebranding</b> (sirve también para tu portafolio).</li>
+          <li><b>"Trabajos para el parche"</b>: pedidos personalizados que hiciste para crews y eventos.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-top:20px">
+      <div class="panel">
+        <h4>Instagram vs. TikTok</h4>
+        <p style="font-size:.92rem"><b>TikTok</b> es para que te descubran: más crudo, tendencias de audio, humor, procesos sin editar mucho. <b>Instagram</b> es donde te compran: perfil ordenado, destacadas, carruseles, historias y DMs. Graba una vez en vertical y publica en ambos, pero cierra la venta en Instagram o WhatsApp.</p>
+      </div>
+      <div class="panel">
+        <h4>Frecuencia mínima sostenible</h4>
+        <p style="font-size:.92rem">3 reels/TikToks + 1 carrusel + 1 post por semana, historias todos los días. Graba en bloque el fin de semana (2–3 horas) y programa con Meta Business Suite. Es mejor sostener esto 12 semanas que publicar a diario 2 semanas y desaparecer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 12 VENTAS ============ -->
+<section id="ventas" class="band-noche">
+  <div class="wrap">
+    <div class="chap">
+      <div class="num">Capítulo<b>12</b></div>
+      <div>
+        <h2>De seguidores a clientes fijos</h2>
+        <p class="lead">Si hoy no se vende nada, el problema casi nunca es el diseño. Suele ser una de estas cuatro cosas: la gente no sabe el precio, no sabe cómo comprar, no confía en pagar, o no ve a nadie usándola. El embudo resuelve cada paso.</p>
+      </div>
+    </div>
+
+    <div class="funnel">
+      <div style="background:#0B0B0B;width:100%"><b>Descubrir</b><span>Reels y TikToks de proceso y calle. Colaboraciones con artistas. Stickers en la ciudad.</span></div>
+      <div style="background:#1B2F86;width:94%;margin-inline:auto"><b>Confiar</b><span>Destacada de clientes reales, fotos en personas, reseñas en historias, tu cara contando el proyecto.</span></div>
+      <div style="background:#2A3F99;width:88%;margin-inline:auto"><b>Comprar fácil</b><span>Precio en cada post. WhatsApp Business con catálogo. Nequi, Daviplata o contra entrega en Ibagué. Respuesta en menos de 1 hora.</span></div>
+      <div style="background:var(--brasa);color:var(--carbon);width:82%;margin-inline:auto"><b>Volver</b><span>Crew KARBON: acceso anticipado a cada drop y 10 % en la segunda compra. Tarjeta de sellos: 5 compras, 1 gratis.</span></div>
+      <div style="background:var(--cal);color:var(--carbon);width:76%;margin-inline:auto"><b>Recomendar</b><span>"Trae a un amigo": ambos reciben 10 %. Reposta a cada cliente que te etiquete.</span></div>
+    </div>
+
+    <div class="grid g2" style="margin-top:36px">
+      <div class="panel" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18)">
+        <span class="mono" style="color:var(--brasa)">Clientes variables</span>
+        <h3>Ventas por drop</h3>
+        <ul class="clean" style="font-size:.93rem">
+          <li>4 drops al año, 20–40 piezas numeradas cada uno.</li>
+          <li>Preventa de 5 días: imprimes lo vendido.</li>
+          <li>Ferias de emprendimiento, eventos de rap y batallas de freestyle en Ibagué.</li>
+          <li>Precio de entrada (camiseta) y una pieza más cara (hoodie) por drop.</li>
+        </ul>
+      </div>
+      <div class="panel" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18)">
+        <span class="mono" style="color:var(--brasa)">Clientes fijos</span>
+        <h3>Relación continua</h3>
+        <ul class="clean" style="font-size:.93rem">
+          <li>Lista de difusión o canal de Instagram "Crew KARBON".</li>
+          <li>Servicio de pedidos personalizados para crews, barberías, eventos y colegios, desde 10 unidades.</li>
+          <li>Prenda de bienvenida para clientes B2B que repiten.</li>
+          <li>Mensaje personal a los 30 días de cada compra: "¿Cómo te ha ido con la camiseta?"</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin:48px 0 16px">Ejemplo de semana de contenido (semana del Drop 00)</h3>
+    <div class="tbl calendar" style="border-color:rgba(255,255,255,.2)">
+      <table>
+        <thead><tr><th>Día</th><th>Feed / TikTok</th><th>Historias</th><th>Objetivo</th></tr></thead>
+        <tbody>
+          <tr><td>Lun</td><td>Reel: "Este muro ahora es una camiseta"</td><td>Encuesta de color</td><td>Descubrir</td></tr>
+          <tr><td>Mar</td><td>Carrusel: guía de tallas del drop</td><td>Caja de preguntas</td><td>Confiar</td></tr>
+          <tr><td>Mié</td><td>TikTok: la prensa DTF en cámara lenta</td><td>Proceso del día</td><td>Descubrir</td></tr>
+          <tr><td>Jue</td><td>Post: producto en persona con precio</td><td>Cuenta regresiva</td><td>Comprar</td></tr>
+          <tr><td>Vie</td><td>Reel: "Abre la preventa, 30 piezas"</td><td>Enlace a WhatsApp × 3</td><td>Comprar</td></tr>
+          <tr><td>Sáb</td><td>TikTok: empacando los primeros pedidos</td><td>Contador de piezas vendidas</td><td>Confiar</td></tr>
+          <tr><td>Dom</td><td>Descanso o repost de clientes</td><td>Gracias + próximo drop</td><td>Volver</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin:48px 0 16px">Metas sugeridas para los primeros 90 días</h3>
+    <div class="grid g4">
+      <div class="panel" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18)"><span class="krbn" style="font-size:3rem">30</span><p style="font-size:.9rem">piezas vendidas del Drop 00 (preventa completa)</p></div>
+      <div class="panel" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18)"><span class="krbn" style="font-size:3rem">3</span><p style="font-size:.9rem">pedidos personalizados de grupos (B2B)</p></div>
+      <div class="panel" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18)"><span class="krbn" style="font-size:3rem">20 %</span><p style="font-size:.9rem">de compradores que repiten en el Drop 01</p></div>
+      <div class="panel" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18)"><span class="krbn" style="font-size:3rem">40</span><p style="font-size:.9rem">conversaciones por DM o WhatsApp al mes</p></div>
+    </div>
+    <p class="muted" style="margin-top:12px;font-size:.88rem">Son metas de referencia para una marca que arranca. Ajústalas después de medir tus primeras cuatro semanas reales.</p>
+  </div>
+</section>
+
+<!-- ============ PRÓXIMOS PASOS ============ -->
+<section class="band-gris">
+  <div class="wrap">
+    <div class="chap">
+      <div class="num">Cierre<b>→</b></div>
+      <div>
+        <h2>Próximos 7 días</h2>
+      </div>
+    </div>
+    <div class="grid g2">
+      <ul class="clean">
+        <li>Corregir la página de paleta (CMYK de blanco y negro, HEX del azul) y llenar "¿Qué comunica la paleta?".</li>
+        <li>Agregar al Figma: portada, índice, zona de respeto, tamaños mínimos, usos incorrectos y tipografía.</li>
+        <li>Diseñar el monograma KR/BN y probarlo como avatar a 110 px.</li>
+        <li>Hacer una prueba de DTF del tag a 70 mm y a 90 mm sobre algodón.</li>
+      </ul>
+      <ul class="clean">
+        <li>Hacer el autodiagnóstico del capítulo 09 en tus dos cuentas.</li>
+        <li>Escribir a 10 seguidores con las 3 preguntas.</li>
+        <li>Fotografiar 2 diseños existentes en personas reales en la calle.</li>
+        <li>Consultar "Karbon" en la base de marcas de la SIC antes de mandar a tejer etiquetas.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div style="width:110px;color:#fff"><svg class="tag" viewBox="0 0 813 386"><use href="#tag"/></svg></div>
+    <span class="mono">KARBON · antes GrafStyles · Manual de marca v1.0 · Ibagué 2026</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var boxes=[].slice.call(document.querySelectorAll('#checklist input'));
+  var KEY='karbon-autodiag';
+  var saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){saved={};}
+  function update(){
+    var n=boxes.filter(function(b){return b.checked}).length;
+    document.getElementById('prog').style.width=(n/boxes.length*100)+'%';
+    document.getElementById('progtxt').textContent=n+' de '+boxes.length+' cumplidos';
+  }
+  boxes.forEach(function(b){
+    if(saved[b.id]) b.checked=true;
+    b.addEventListener('change',function(){
+      saved[b.id]=b.checked;
+      try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}
+      update();
+    });
+  });
+  update();
+})();
+</script>
