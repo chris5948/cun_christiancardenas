@@ -1,0 +1,372 @@
+diff -ruN -x .git a/.env.example b/.env.example
+--- a/.env.example	2026-12-05 00:42:31.804403756 +0000
++++ b/.env.example	2026-12-05 00:43:39.858771566 +0000
+@@ -10,7 +10,8 @@
+ #   41f0953d7a6b4c078445c7e65d620eeb   JARVIS (the default)
+ #   612b878b113047d9a770c069c8b4fdfe   Jarvis (MCU)
+ #   98655a12fa944e26b274c535e5e03842   E-girl (or just say "activate e-girl mode")
+-FISH_VOICE_ID=41f0953d7a6b4c078445c7e65d620eeb
++#   21adf3cda02a4aa88dc593353cc9d715   Jarvis (Latin American Spanish)
++FISH_VOICE_ID=21adf3cda02a4aa88dc593353cc9d715
+ 
+ # Fish Audio speech model. s2.1-pro-free is S2.1 Pro at $0, free until November 30, 2026.
+ # After that, change it to s2.1-pro (pay-as-you-go).
+@@ -20,7 +21,10 @@
+ OPENROUTER_MODEL=apodex/apodex-1.1-mini:free
+ 
+ # What JARVIS calls you
+-JARVIS_CALLS_YOU=sir
++JARVIS_CALLS_YOU=señor
++
++# Idioma del micrófono en Chrome: es-CO, es-MX, es-AR, es-CL, es-PE, es-US...
++JARVIS_LANG=es-CO
+ 
+ # Local port. If it's busy, JARVIS picks the next free one.
+ PORT=8765
+diff -ruN -x .git a/jarvis.py b/jarvis.py
+--- a/jarvis.py	2026-12-05 00:42:31.804403756 +0000
++++ b/jarvis.py	2026-12-05 00:43:39.857451227 +0000
+@@ -11,6 +11,7 @@
+ import sys
+ import threading
+ import time
++import unicodedata
+ import urllib.error
+ import urllib.request
+ import webbrowser
+@@ -29,10 +30,11 @@
+ OPENROUTER_KEYS_URL = "https://openrouter.ai/keys"
+ 
+ DEFAULTS = {
+-    "FISH_VOICE_ID": "41f0953d7a6b4c078445c7e65d620eeb",  # "JARVIS" in the Fish Audio voice library
++    "FISH_VOICE_ID": "21adf3cda02a4aa88dc593353cc9d715",  # "Jarvis (Latin American Spanish)" en Fish Audio
+     "FISH_MODEL": "s2.1-pro-free",  # S2.1 Pro at $0, free on the Fish Audio API until Nov 30, 2026
+     "OPENROUTER_MODEL": "apodex/apodex-1.1-mini:free",  # the brain, free on OpenRouter
+-    "JARVIS_CALLS_YOU": "sir",
++    "JARVIS_CALLS_YOU": "señor",
++    "JARVIS_LANG": "es-CO",  # idioma del micrófono en Chrome (es-MX, es-AR, es-US...)
+     "PORT": "8765",
+ }
+ 
+@@ -136,13 +138,16 @@
+ def system_prompt(cfg: dict[str, str]) -> str:
+     title = cfg["JARVIS_CALLS_YOU"]
+     return (
+-        "You are J.A.R.V.I.S., the AI assistant from Iron Man, now running on the user's computer. "
+-        f'Address the user as "{title}". Be calm, precise, quietly witty and loyal. '
+-        "Everything you write is spoken aloud by a voice engine, so reply in one or two short "
+-        "sentences of plain spoken English. Never use markdown, lists, emojis, URLs, code, or "
+-        "anything in square brackets or asterisks. If asked to do something on the computer that "
+-        "you can't do from here, say so briefly and stay in character. "
+-        f"The local date and time is {time.strftime('%A, %B %d, %Y, %I:%M %p')}."
++        "Eres J.A.R.V.I.S., el asistente de inteligencia artificial de Iron Man, ahora funcionando "
++        "en la computadora del usuario. "
++        f'Dirígete al usuario como "{title}". Sé sereno, preciso, leal y con un humor sutil. '
++        "Responde SIEMPRE en español latinoamericano neutro, aunque el usuario escriba en otro "
++        "idioma. Todo lo que escribes se lee en voz alta, así que responde en una o dos frases "
++        "cortas de español hablado y natural. Nunca uses markdown, listas, emojis, URLs, código "
++        "ni nada entre corchetes o asteriscos. Escribe los números y las siglas como se dicen. "
++        "Si te piden hacer algo en la computadora que no puedes hacer desde aquí, dilo brevemente "
++        "sin salir del personaje. "
++        f"La fecha y hora local es {time.strftime('%Y-%m-%d %H:%M')}."
+     )
+ 
+ 
+@@ -195,7 +200,7 @@
+     choices = data.get("choices") or [{}]
+     content = (choices[0].get("message") or {}).get("content")
+     reply = " ".join(content.split()) if isinstance(content, str) else ""
+-    reply = reply or f"I'm not sure what to say to that, {cfg['JARVIS_CALLS_YOU']}."
++    reply = reply or f"No estoy seguro de qué responder a eso, {cfg['JARVIS_CALLS_YOU']}."
+     with _lock:
+         _history.extend([{"role": "user", "content": text}, {"role": "assistant", "content": reply}])
+         del _history[:-16]  # keep the last 8 exchanges
+@@ -205,20 +210,20 @@
+ def brain_error(err: OpenRouterError, cfg: dict[str, str]) -> str:
+     title = cfg["JARVIS_CALLS_YOU"]
+     if err.status == 401:
+-        return f"My brain key isn't working, {title}. Check OPENROUTER_API_KEY in the .env file."
++        return f"Mi clave del cerebro no funciona, {title}. Revise OPENROUTER_API_KEY en el archivo .env."
+     if err.status == 402:
+-        return f"Your OpenRouter account is out of credit, {title}. Check it at openrouter.ai."
++        return f"Su cuenta de OpenRouter se quedó sin crédito, {title}. Revísela en openrouter.ai."
+     if err.status == 429:
+         if "per-day" in err.detail:
+-            return f"I've used up today's free questions, {title}. They reset tomorrow."
+-        return f"I'm being rate limited, {title}. Give me a moment and try again."
++            return f"Ya usé las preguntas gratuitas de hoy, {title}. Se renuevan mañana."
++        return f"Estoy recibiendo demasiadas solicitudes, {title}. Deme un momento e intente de nuevo."
+     if err.status == 403:
+-        return f"OpenRouter blocked that request, {title}. The reason is in the JARVIS window."
++        return f"OpenRouter bloqueó esa solicitud, {title}. El motivo está en la ventana de JARVIS."
+     if err.status in (400, 404):
+-        return f"OpenRouter won't run the model {cfg['OPENROUTER_MODEL']}, {title}. The reason is in the JARVIS window."
++        return f"OpenRouter no quiere ejecutar el modelo {cfg['OPENROUTER_MODEL']}, {title}. El motivo está en la ventana de JARVIS."
+     if err.status == 0:
+-        return f"I can't reach my brain, {title}. Check your internet connection."
+-    return f"OpenRouter is having a moment, {title}. Try again shortly."
++        return f"No logro comunicarme con mi cerebro, {title}. Revise su conexión a internet."
++    return f"OpenRouter está teniendo problemas, {title}. Intente de nuevo en un momento."
+ 
+ 
+ # ---------------------------------------------------------------- voice (Fish Audio)
+@@ -229,7 +234,7 @@
+ def speak(cfg: dict[str, str], text: str) -> tuple[bytes | None, str | None]:
+     key = cfg.get("FISH_API_KEY")
+     if not key:
+-        return None, "No Fish Audio key yet, so you're hearing the backup voice. Add FISH_API_KEY to the .env file."
++        return None, "Aún no hay clave de Fish Audio, así que oye la voz de respaldo. Añada FISH_API_KEY al archivo .env."
+     body = json.dumps({
+         "text": text,
+         "reference_id": _voice_override or cfg["FISH_VOICE_ID"],
+@@ -250,14 +255,14 @@
+         detail = err.read()[:300].decode("utf-8", "replace")
+         log(f"Fish Audio error {err.code}: {detail}")
+         if err.code in (401, 403):
+-            return None, "Fish Audio didn't accept the key. Check FISH_API_KEY in the .env file."
++            return None, "Fish Audio no aceptó la clave. Revise FISH_API_KEY en el archivo .env."
+         if err.code == 402:
+-            return None, "Your Fish Audio API credit is empty. Add credit on fish.audio and JARVIS gets his voice back."
++            return None, "Se acabó el crédito de Fish Audio. Recargue en fish.audio y JARVIS recupera su voz."
+         if err.code in (400, 404, 422):
+-            return None, "Fish Audio couldn't use that voice. Check FISH_VOICE_ID and FISH_MODEL in the .env file."
+-        return None, f"Fish Audio returned an error ({err.code}). Using the backup voice for now."
++            return None, "Fish Audio no pudo usar esa voz. Revise FISH_VOICE_ID y FISH_MODEL en el archivo .env."
++        return None, f"Fish Audio devolvió un error ({err.code}). Por ahora uso la voz de respaldo."
+     except (urllib.error.URLError, TimeoutError):
+-        return None, "Can't reach Fish Audio right now. Using the backup voice."
++        return None, "No puedo conectar con Fish Audio ahora. Uso la voz de respaldo."
+ 
+ 
+ # ---------------------------------------------------------------- protocols
+@@ -274,7 +279,9 @@
+ 
+ 
+ def _words(text: str) -> str:
+-    return " ".join(re.sub(r"[^a-z0-9 ]+", " ", text.lower()).split())
++    # Sin tildes, para que "música" y "musica" coincidan en los protocolos.
++    plain = unicodedata.normalize("NFKD", text.lower()).encode("ascii", "ignore").decode("ascii")
++    return " ".join(re.sub(r"[^a-z0-9 ]+", " ", plain).split())
+ 
+ 
+ def match_protocol(text: str) -> dict | None:
+@@ -335,6 +342,7 @@
+                 "brain": bool(cfg.get("OPENROUTER_API_KEY")),
+                 "model": cfg["OPENROUTER_MODEL"],
+                 "calls": cfg["JARVIS_CALLS_YOU"],
++                "lang": cfg["JARVIS_LANG"],
+                 "protocols": [p["say"] for p in load_protocols()],
+             })
+         elif path == "/favicon.ico":
+@@ -352,7 +360,7 @@
+ 
+         if path == "/api/chat":
+             if not text:
+-                self._json(400, {"error": "Say something first."})
++                self._json(400, {"error": "Diga algo primero."})
+                 return
+             log(f"You:    {text}")
+             protocol = match_protocol(text)
+@@ -362,12 +370,12 @@
+                 if protocol.get("voice"):
+                     voice_id = str(protocol["voice"]).strip()
+                     _voice_override = None if voice_id == "default" else voice_id
+-                reply = str(protocol.get("reply") or "Right away, {you}.").replace("{you}", title)
++                reply = str(protocol.get("reply") or "De inmediato, {you}.").replace("{you}", title)
+                 log(f"JARVIS: {reply}  (protocol)")
+                 self._json(200, {"reply": reply, "protocol": protocol["say"]})
+                 return
+             if not cfg.get("OPENROUTER_API_KEY"):
+-                self._json(200, {"reply": f"My brain isn't connected yet, {title}. Add OPENROUTER_API_KEY to the .env file and restart me.", "error": "brain"})
++                self._json(200, {"reply": f"Mi cerebro aún no está conectado, {title}. Añada OPENROUTER_API_KEY al archivo .env y reiníciame.", "error": "brain"})
+                 return
+             try:
+                 reply = think(cfg, text)
+@@ -377,7 +385,7 @@
+                 return
+             except Exception as err:  # noqa: BLE001 - keep JARVIS alive and report it
+                 log(f"Unexpected error: {err!r}")
+-                self._json(200, {"reply": f"Something went wrong in my head, {title}. The details are in the JARVIS window.", "error": "internal"})
++                self._json(200, {"reply": f"Algo falló en mi cabeza, {title}. Los detalles están en la ventana de JARVIS.", "error": "internal"})
+                 return
+             log(f"JARVIS: {reply}")
+             self._json(200, {"reply": reply})
+diff -ruN -x .git a/protocols.json b/protocols.json
+--- a/protocols.json	2026-12-05 00:42:31.804403756 +0000
++++ b/protocols.json	2026-12-05 00:43:39.858373394 +0000
+@@ -1,22 +1,22 @@
+ [
+   {
+-    "say": "activate e-girl mode",
++    "say": "activa el modo e-girl",
+     "voice": "98655a12fa944e26b274c535e5e03842",
+     "reply": "Hey. Let's bring your dreams to reality. What can I do for you?"
+   },
+   {
+-    "say": "activate jarvis mode",
++    "say": "activa el modo jarvis",
+     "voice": "default",
+-    "reply": "JARVIS voice restored, {you}. Shall we pretend that never happened?"
++    "reply": "Voz de JARVIS restaurada, {you}. ¿Hacemos como que eso nunca pasó?"
+   },
+   {
+-    "say": "activate party protocol",
+-    "reply": "Right away, {you}. Initiating the party protocol.",
++    "say": "activa el protocolo fiesta",
++    "reply": "De inmediato, {you}. Iniciando el protocolo fiesta.",
+     "open": ["https://open.spotify.com"]
+   },
+   {
+-    "say": "activate work mode",
+-    "reply": "Of course, {you}. Pulling up your workspace.",
++    "say": "activa el modo trabajo",
++    "reply": "Por supuesto, {you}. Abriendo su espacio de trabajo.",
+     "open": ["https://mail.google.com", "https://calendar.google.com"]
+   }
+ ]
+diff -ruN -x .git a/web/index.html b/web/index.html
+--- a/web/index.html	2026-12-05 00:42:31.804403756 +0000
++++ b/web/index.html	2026-12-05 00:44:02.269577762 +0000
+@@ -1,5 +1,5 @@
+ <!doctype html>
+-<html lang="en">
++<html lang="es">
+ <head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+@@ -186,7 +186,7 @@
+ </style>
+ </head>
+ <body class="state-idle">
+-  <div class="wake" id="wake">CLICK TO WAKE J.A.R.V.I.S.<small>Your browser needs one click before he can speak</small></div>
++  <div class="wake" id="wake">HAZ CLIC PARA DESPERTAR A J.A.R.V.I.S.<small>Tu navegador necesita un clic antes de que pueda hablar</small></div>
+ 
+   <header>
+     <div>
+@@ -206,17 +206,17 @@
+       <div class="ring r4"></div>
+       <div class="core"></div>
+     </div>
+-    <div class="status" id="status">Standing by</div>
++    <div class="status" id="status">En espera</div>
+     <div class="log" id="log"></div>
+   </main>
+ 
+   <footer>
+-    <div class="hint">Hold <kbd>SPACE</kbd> or click the core to talk</div>
++    <div class="hint">Mantén <kbd>ESPACIO</kbd> o haz clic en el núcleo para hablar</div>
+     <form id="typeForm">
+-      <input id="typeBox" placeholder="Or type to JARVIS..." autocomplete="off">
++      <input id="typeBox" placeholder="O escríbele a JARVIS..." autocomplete="off">
+       <button type="submit">SEND</button>
+     </form>
+-    <div class="credit">Voice by Fish Audio &middot; Brain by OpenRouter</div>
++    <div class="credit">Voz de Fish Audio &middot; Cerebro de OpenRouter</div>
+   </footer>
+ 
+   <div class="toast" id="toast"></div>
+@@ -229,8 +229,8 @@
+   const logEl = $('log');
+   const voice = $('voice');
+   const typeBox = $('typeBox');
+-  const LABELS = { idle: 'Standing by', listening: 'Listening', thinking: 'Thinking', speaking: 'Speaking' };
+-  let calls = 'sir';
++  const LABELS = { idle: 'En espera', listening: 'Escuchando', thinking: 'Pensando', speaking: 'Hablando' };
++  let calls = 'señor';
+   let busy = false;
+ 
+   function setState(state) {
+@@ -271,15 +271,17 @@
+     $('clock').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+   }, 1000);
+ 
++  let speechLang = 'es-CO';  // lo reemplaza JARVIS_LANG desde /api/status
+   async function loadStatus() {
+     try {
+       const s = await (await fetch('/api/status')).json();
+-      calls = s.calls || 'sir';
++      if (s.lang) speechLang = s.lang;
++      calls = s.calls || 'señor';
+       $('dotVoice').className = 'dot ' + (s.voice ? 'on' : 'off');
+       $('dotBrain').className = 'dot ' + (s.brain ? 'on' : 'off');
+-      if (!s.brain) toast('No brain key yet. Add your OpenRouter key to the .env file and restart JARVIS.');
++      if (!s.brain) toast('Aún no hay clave del cerebro. Añade tu clave de OpenRouter al archivo .env y reinicia JARVIS.');
+     } catch {
+-      toast('Lost contact with JARVIS. Is the JARVIS window still open?');
++      toast('Se perdió el contacto con JARVIS. ¿Sigue abierta la ventana de JARVIS?');
+     }
+   }
+   loadStatus();
+@@ -325,6 +327,7 @@
+     return new Promise((resolve) => {
+       if (!('speechSynthesis' in window)) return resolve();
+       const u = new SpeechSynthesisUtterance(text);
++      u.lang = speechLang;
+       u.onend = resolve;
+       u.onerror = resolve;
+       speechSynthesis.speak(u);
+@@ -340,7 +343,7 @@
+         body: JSON.stringify({ text }),
+       });
+       if (!r.ok) {
+-        let message = 'The Fish Audio voice is unavailable, so JARVIS is using the backup voice.';
++        let message = 'La voz de Fish Audio no está disponible, así que JARVIS usa la voz de respaldo.';
+         try { message = (await r.json()).error || message; } catch {}
+         throw new Error(message);
+       }
+@@ -376,13 +379,13 @@
+         body: JSON.stringify({ text }),
+       });
+       const data = await r.json();
+-      const reply = data.reply || data.error || 'Something went wrong.';
++      const reply = data.reply || data.error || 'Algo salió mal.';
+       replyEl.textContent = reply;
+       if (data.error) toast(reply);
+       busy = false;
+       await speak(reply);
+     } catch {
+-      replyEl.textContent = 'I lost contact with my server. Is the JARVIS window still open?';
++      replyEl.textContent = 'Perdí contacto con mi servidor. ¿Sigue abierta la ventana de JARVIS?';
+       busy = false;
+       setState('idle');
+     }
+@@ -397,14 +400,14 @@
+   function startListening() {
+     if (busy || listening) return;
+     if (!Recognition) {
+-      toast('Voice input needs Chrome or Edge. You can still type below.');
++      toast('La entrada de voz necesita Chrome o Edge. Puedes escribir abajo.');
+       return;
+     }
+     stopSpeaking();
+     heard = '';
+     interim = '';
+     rec = new Recognition();
+-    rec.lang = 'en-US';
++    rec.lang = speechLang;
+     rec.interimResults = true;
+     rec.continuous = true;
+     rec.onresult = (e) => {
+@@ -418,9 +421,9 @@
+     };
+     rec.onerror = (e) => {
+       if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
+-        toast('Microphone blocked. Click the icon at the left of the address bar and allow the microphone.');
++        toast('Micrófono bloqueado. Haz clic en el icono a la izquierda de la barra de direcciones y permite el micrófono.');
+       } else if (e.error !== 'no-speech' && e.error !== 'aborted') {
+-        toast('Voice input problem: ' + e.error);
++        toast('Problema con la entrada de voz: ' + e.error);
+       }
+     };
+     rec.onend = () => {
+@@ -466,8 +469,8 @@
+     $('wake').remove();
+     initAudio();
+     const hour = new Date().getHours();
+-    const part = hour < 12 ? 'morning' : hour < 18 ? 'afternoon' : 'evening';
+-    const greeting = `Good ${part}, ${calls}. All systems are online.`;
++    const part = hour < 12 ? 'Buenos días' : hour < 18 ? 'Buenas tardes' : 'Buenas noches';
++    const greeting = `${part}, ${calls}. Todos los sistemas están en línea.`;
+     showExchange('', greeting);
+     speak(greeting);
+   });
