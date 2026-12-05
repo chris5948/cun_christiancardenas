@@ -1,6 +1,6 @@
 """J.A.R.V.I.S. - your own Iron Man assistant.
 
-A free OpenRouter model is the brain, Fish Audio is the voice, your browser is the HUD.
+Claude (tu suscripción, vía Claude Code) es el cerebro, Fish Audio es la voz, tu navegador es el HUD.
 Start it with run.bat (Windows) or ./run.sh (Mac/Linux).
 """
 from __future__ import annotations
@@ -8,6 +8,8 @@ from __future__ import annotations
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 import threading
 import time
@@ -26,13 +28,11 @@ PROTOCOLS_FILE = ROOT / "protocols.json"
 
 FISH_TTS_URL = "https://api.fish.audio/v1/tts"
 FISH_SIGNUP_URL = "https://ariacodez.ai/l/fish-audio"
-OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
-OPENROUTER_KEYS_URL = "https://openrouter.ai/keys"
 
 DEFAULTS = {
     "FISH_VOICE_ID": "21adf3cda02a4aa88dc593353cc9d715",  # "Jarvis (Latin American Spanish)" en Fish Audio
     "FISH_MODEL": "s2.1-pro-free",  # S2.1 Pro at $0, free on the Fish Audio API until Nov 30, 2026
-    "OPENROUTER_MODEL": "apodex/apodex-1.1-mini:free",  # the brain, free on OpenRouter
+    "JARVIS_CLAUDE_MODEL": "haiku",  # el cerebro: haiku (rápido), sonnet u opus
     "JARVIS_CALLS_YOU": "señor",
     "JARVIS_LANG": "es-CO",  # idioma del micrófono en Chrome (es-MX, es-AR, es-US...)
     "PORT": "8765",
@@ -99,37 +99,25 @@ def ask(prompt: str) -> str:
 
 def first_run(cfg: dict[str, str]) -> dict[str, str]:
     """Ask for any missing key in the console and save it to .env."""
-    missing = [k for k in ("FISH_API_KEY", "OPENROUTER_API_KEY") if not cfg.get(k)]
-    if not missing:
-        return cfg
-    print("\n  Welcome. JARVIS needs two keys, then he's yours.")
-    print("  Paste each one and press Enter (right-click or Ctrl+V pastes).")
-    updates: dict[str, str] = {}
-    if "FISH_API_KEY" in missing:
-        print("\n  1) THE VOICE - your Fish Audio API key")
-        print(f"     Get it here: {FISH_SIGNUP_URL}  (profile > API Keys > Create)")
-        key = ask("     Fish Audio key: ")
+    if not cfg.get("FISH_API_KEY"):
+        print("\n  Bienvenido. JARVIS necesita una clave para su voz.")
+        print("  LA VOZ - tu clave de API de Fish Audio")
+        print(f"  Consíguela aquí: {FISH_SIGNUP_URL}  (perfil > API Keys > Create)")
+        key = ask("  Clave de Fish Audio: ")
         if key:
-            updates["FISH_API_KEY"] = key
-    if "OPENROUTER_API_KEY" in missing:
-        print("\n  2) THE BRAIN - your free OpenRouter API key")
-        print(f"     Get it here: {OPENROUTER_KEYS_URL}  (sign up and create a key, it starts with sk-or-)")
-        key = ask("     OpenRouter key: ")
-        if key and not key.startswith("sk-or-"):
-            print("     That doesn't look like an OpenRouter key (they start with sk-or-). Saving it anyway.")
-        if key:
-            updates["OPENROUTER_API_KEY"] = key
-    if updates:
-        save_to_env(updates)
-        print("\n  Saved to the .env file in this folder. You won't be asked again.")
-    cfg = load_settings()
-    still = [k for k in ("FISH_API_KEY", "OPENROUTER_API_KEY") if not cfg.get(k)]
-    if still:
-        print(f"\n  Still missing: {', '.join(still)}. JARVIS will start, and tells you what's missing.")
+            save_to_env({"FISH_API_KEY": key})
+            print("\n  Guardada en el archivo .env de esta carpeta. No se volverá a pedir.")
+        cfg = load_settings()
+        if not cfg.get("FISH_API_KEY"):
+            print("\n  Falta FISH_API_KEY: JARVIS arranca con la voz de respaldo del navegador.")
+    if not claude_executable():
+        print("\n  No encuentro Claude Code (el cerebro). Instálalo con:")
+        print("    npm install -g @anthropic-ai/claude-code")
+        print("  y ejecuta 'claude' una vez para iniciar sesión con tu suscripción.")
     return cfg
 
 
-# ---------------------------------------------------------------- brain (a free OpenRouter model)
+# ---------------------------------------------------------------- cerebro (Claude Code, tu suscripción)
 
 _history: list[dict] = []
 _lock = threading.Lock()
@@ -151,79 +139,92 @@ def system_prompt(cfg: dict[str, str]) -> str:
     )
 
 
-class OpenRouterError(Exception):
-    def __init__(self, status: int, detail: str) -> None:
-        super().__init__(f"{status}: {detail}")
-        self.status = status
+CLAUDE_TIMEOUT = 120  # segundos
+BRAIN_DIR = ROOT / ".cerebro"  # carpeta vacía donde corre claude, lejos de CLAUDE.md ajenos
+
+
+class BrainError(Exception):
+    def __init__(self, kind: str, detail: str = "") -> None:
+        super().__init__(f"{kind}: {detail}")
+        self.kind = kind
         self.detail = detail
 
 
-def openrouter_post(cfg: dict[str, str], payload: dict) -> dict:
-    request = urllib.request.Request(OPENROUTER_URL, data=json.dumps(payload).encode("utf-8"), method="POST", headers={
-        "Authorization": f"Bearer {cfg['OPENROUTER_API_KEY']}",
-        "Content-Type": "application/json",
-    })
-    try:
-        with urllib.request.urlopen(request, timeout=60) as response:  # noqa: S310 - fixed https URL
-            data = json.loads(response.read())
-    except urllib.error.HTTPError as err:
-        raise OpenRouterError(err.code, err.read()[:400].decode("utf-8", "replace")) from err
-    except (urllib.error.URLError, TimeoutError) as err:
-        raise OpenRouterError(0, str(err)) from err
-    except json.JSONDecodeError as err:
-        raise OpenRouterError(502, "unreadable reply") from err
-    # OpenRouter reports some failures inside a 200 response.
-    choices = data.get("choices") or [{}]
-    problem = data.get("error") or choices[0].get("error")
-    if isinstance(problem, dict):
-        code = problem.get("code")
-        raise OpenRouterError(code if isinstance(code, int) else 502, str(problem.get("message") or problem))
-    return data
+def claude_executable() -> str | None:
+    return shutil.which("claude")
+
+
+def claude_child_env() -> dict[str, str]:
+    """Entorno para claude sin ANTHROPIC_* ni CLAUDE_CODE_*.
+
+    El CLI prefiere en silencio una ANTHROPIC_API_KEY heredada sobre la sesión iniciada,
+    así que la quitamos: JARVIS usa siempre tu suscripción de Claude.
+    """
+    return {
+        k: v for k, v in os.environ.items()
+        if not (k.startswith("ANTHROPIC_") or k.startswith("CLAUDE_CODE_") or k == "CLAUDECODE")
+    }
 
 
 def think(cfg: dict[str, str], text: str) -> str:
+    exe = claude_executable()
+    if not exe:
+        raise BrainError("missing")
     with _lock:
-        messages = list(_history) + [{"role": "user", "content": text}]
-    payload = {
-        "model": cfg["OPENROUTER_MODEL"],
-        "messages": [{"role": "system", "content": system_prompt(cfg)}, *messages],
-        "max_tokens": 4000,
-        "reasoning": {"effort": "none"},  # skip the thinking step, so spoken replies come back fast
-    }
+        history = list(_history)
+    convo = "\n".join(
+        f"{'Usuario' if m['role'] == 'user' else 'JARVIS'}: {m['content']}" for m in history
+    )
+    prompt = (f"Conversación hasta ahora:\n{convo}\n\n" if convo else "") + f"Usuario: {text}"
+    BRAIN_DIR.mkdir(exist_ok=True)
+    prompt_file = BRAIN_DIR / "system_prompt.txt"
+    prompt_file.write_text(system_prompt(cfg), encoding="utf-8")
+    command = [
+        exe, "-p",
+        "--output-format", "json",
+        "--model", cfg["JARVIS_CLAUDE_MODEL"],
+        "--system-prompt-file", str(prompt_file),
+        "--tools", "",
+        "--strict-mcp-config",
+        "--disable-slash-commands",
+        "--no-session-persistence",
+    ]
     try:
-        data = openrouter_post(cfg, payload)
-    except OpenRouterError as err:
-        if err.status != 400:
-            raise
-        del payload["reasoning"]  # some models can't switch their thinking off
-        data = openrouter_post(cfg, payload)
-    choices = data.get("choices") or [{}]
-    content = (choices[0].get("message") or {}).get("content")
-    reply = " ".join(content.split()) if isinstance(content, str) else ""
+        done = subprocess.run(
+            command, input=prompt, capture_output=True, text=True, encoding="utf-8",
+            errors="replace", timeout=CLAUDE_TIMEOUT, cwd=BRAIN_DIR, env=claude_child_env(),
+        )
+    except subprocess.TimeoutExpired as err:
+        raise BrainError("timeout") from err
+    except OSError as err:
+        raise BrainError("missing", str(err)) from err
+    try:
+        data = json.loads(done.stdout.strip().splitlines()[-1])
+    except (json.JSONDecodeError, IndexError):
+        raise BrainError("failed", (done.stderr or done.stdout)[:400])
+    result = data.get("result")
+    if data.get("is_error") or not isinstance(result, str):
+        raise BrainError("failed", str(result or data)[:400])
+    reply = " ".join(result.split())
     reply = reply or f"No estoy seguro de qué responder a eso, {cfg['JARVIS_CALLS_YOU']}."
     with _lock:
         _history.extend([{"role": "user", "content": text}, {"role": "assistant", "content": reply}])
-        del _history[:-16]  # keep the last 8 exchanges
+        del _history[:-16]  # las últimas 8 conversaciones
     return reply
 
 
-def brain_error(err: OpenRouterError, cfg: dict[str, str]) -> str:
+def brain_error(err: BrainError, cfg: dict[str, str]) -> str:
     title = cfg["JARVIS_CALLS_YOU"]
-    if err.status == 401:
-        return f"Mi clave del cerebro no funciona, {title}. Revise OPENROUTER_API_KEY en el archivo .env."
-    if err.status == 402:
-        return f"Su cuenta de OpenRouter se quedó sin crédito, {title}. Revísela en openrouter.ai."
-    if err.status == 429:
-        if "per-day" in err.detail:
-            return f"Ya usé las preguntas gratuitas de hoy, {title}. Se renuevan mañana."
-        return f"Estoy recibiendo demasiadas solicitudes, {title}. Deme un momento e intente de nuevo."
-    if err.status == 403:
-        return f"OpenRouter bloqueó esa solicitud, {title}. El motivo está en la ventana de JARVIS."
-    if err.status in (400, 404):
-        return f"OpenRouter no quiere ejecutar el modelo {cfg['OPENROUTER_MODEL']}, {title}. El motivo está en la ventana de JARVIS."
-    if err.status == 0:
-        return f"No logro comunicarme con mi cerebro, {title}. Revise su conexión a internet."
-    return f"OpenRouter está teniendo problemas, {title}. Intente de nuevo en un momento."
+    detail = err.detail.lower()
+    if err.kind == "missing":
+        return f"No encuentro Claude Code en esta computadora, {title}. Instálelo y ejecute claude una vez para iniciar sesión."
+    if err.kind == "timeout":
+        return f"Mi cerebro tardó demasiado en responder, {title}. Intente de nuevo."
+    if any(w in detail for w in ("login", "log in", "oauth", "not logged", "authenticat", "api key", "401")):
+        return f"Mi cerebro no tiene sesión iniciada, {title}. Abra una terminal, ejecute claude e inicie sesión."
+    if any(w in detail for w in ("limit", "quota", "429", "rate")):
+        return f"Alcancé el límite de uso de su suscripción de Claude, {title}. Intente más tarde."
+    return f"Mi cerebro tuvo un problema, {title}. Los detalles están en la ventana de JARVIS."
 
 
 # ---------------------------------------------------------------- voice (Fish Audio)
@@ -339,8 +340,8 @@ class Handler(BaseHTTPRequestHandler):
             cfg = load_settings()
             self._json(200, {
                 "voice": bool(cfg.get("FISH_API_KEY")),
-                "brain": bool(cfg.get("OPENROUTER_API_KEY")),
-                "model": cfg["OPENROUTER_MODEL"],
+                "brain": bool(claude_executable()),
+                "model": cfg["JARVIS_CLAUDE_MODEL"],
                 "calls": cfg["JARVIS_CALLS_YOU"],
                 "lang": cfg["JARVIS_LANG"],
                 "protocols": [p["say"] for p in load_protocols()],
@@ -374,13 +375,10 @@ class Handler(BaseHTTPRequestHandler):
                 log(f"JARVIS: {reply}  (protocol)")
                 self._json(200, {"reply": reply, "protocol": protocol["say"]})
                 return
-            if not cfg.get("OPENROUTER_API_KEY"):
-                self._json(200, {"reply": f"Mi cerebro aún no está conectado, {title}. Añada OPENROUTER_API_KEY al archivo .env y reiníciame.", "error": "brain"})
-                return
             try:
                 reply = think(cfg, text)
-            except OpenRouterError as err:
-                log(f"OpenRouter error {err}")
+            except BrainError as err:
+                log(f"Error del cerebro {err}")
                 self._json(200, {"reply": brain_error(err, cfg), "error": "brain"})
                 return
             except Exception as err:  # noqa: BLE001 - keep JARVIS alive and report it
@@ -452,7 +450,7 @@ def main() -> None:
     print("    J.A.R.V.I.S. is online")
     print(f"    Open {url}  (Chrome or Edge, for voice input)")
     print(f"    Voice: Fish Audio {cfg['FISH_VOICE_ID']} ({cfg['FISH_MODEL']})")
-    print(f"    Brain: OpenRouter {cfg['OPENROUTER_MODEL']}" if cfg.get("OPENROUTER_API_KEY") else "    Brain: not connected yet")
+    print(f"    Brain: Claude {cfg['JARVIS_CLAUDE_MODEL']} (Claude Code)" if claude_executable() else "    Brain: Claude Code no encontrado")
     print("    Close this window to shut JARVIS down.")
     print("  ==================================================\n")
     if not NO_BROWSER:

@@ -216,7 +216,7 @@
       <input id="typeBox" placeholder="O escríbele a JARVIS..." autocomplete="off">
       <button type="submit">SEND</button>
     </form>
-    <div class="credit">Voz de Fish Audio &middot; Cerebro de OpenRouter</div>
+    <div class="credit">Voz de Fish Audio &middot; Cerebro de Claude</div>
   </footer>
 
   <div class="toast" id="toast"></div>
@@ -279,7 +279,7 @@
       calls = s.calls || 'señor';
       $('dotVoice').className = 'dot ' + (s.voice ? 'on' : 'off');
       $('dotBrain').className = 'dot ' + (s.brain ? 'on' : 'off');
-      if (!s.brain) toast('Aún no hay clave del cerebro. Añade tu clave de OpenRouter al archivo .env y reinicia JARVIS.');
+      if (!s.brain) toast('No encuentro Claude Code, el cerebro de JARVIS. Instálalo y ejecuta claude una vez para iniciar sesión.');
     } catch {
       toast('Se perdió el contacto con JARVIS. ¿Sigue abierta la ventana de JARVIS?');
     }
