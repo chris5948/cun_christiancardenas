@@ -185,6 +185,76 @@
     ]
   },
   {
+    "nombre": "SCRL",
+    "dice": [
+      "scrl",
+      "s c r l",
+      "c s c r l",
+      "escrol",
+      "scroll"
+    ],
+    "inicio": "https://scrl.com/",
+    "quitar": [
+      "mi",
+      "mis",
+      "perfil",
+      "cuenta",
+      "pagina",
+      "redes",
+      "sociales",
+      "red",
+      "social",
+      "chats",
+      "chat",
+      "mensajes",
+      "inicio",
+      "feed",
+      "revisa",
+      "revisar",
+      "revisame",
+      "que",
+      "me",
+      "la",
+      "el",
+      "carrusel",
+      "carruseles",
+      "para",
+      "hacer"
+    ]
+  },
+  {
+    "nombre": "Canva",
+    "dice": [
+      "canva",
+      "canba",
+      "kanva"
+    ],
+    "inicio": "https://www.canva.com/",
+    "quitar": [
+      "mi",
+      "mis",
+      "perfil",
+      "cuenta",
+      "pagina",
+      "redes",
+      "sociales",
+      "red",
+      "social",
+      "chats",
+      "chat",
+      "mensajes",
+      "inicio",
+      "feed",
+      "revisa",
+      "revisar",
+      "revisame",
+      "que",
+      "me",
+      "la",
+      "el"
+    ]
+  },
+  {
     "nombre": "Google",
     "dice": [
       "google"
