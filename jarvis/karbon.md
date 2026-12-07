@@ -9,6 +9,12 @@
 - Personalidad: callejera, hecha a mano, orgullosa de lo local, directa (precio visible, tallas claras, cómo comprar en una línea).
 - Tono: como la gente del parche. Sí: "Drop 00 sale el viernes. 30 piezas. $89.000." No: "Descubre nuestra exclusiva colección premium".
 
+## Estado real de Instagram (@grafstyles, revisado el 7 de diciembre de 2026)
+- 85 seguidores, sigue a 210 cuentas, 20 publicaciones. Ninguna publicación en los últimos 30 días.
+- Últimos 30 días: 534 visualizaciones en total, 2 interacciones, 0 clics en enlaces. Menos de 100 seguidores: Instagram aún no muestra edad ni ciudad del público.
+- Bio actual: "GrafStyles, ahora somos arte urbano buscando el estilo y la moda. Ibagué - Tolima. N. de ventas: (número). C:$65.000. Atención 7 am a 9 pm". Sin enlace en la bio.
+- Prioridad: reactivar la cuenta (publicar de nuevo con constancia), bio clara con precio y enlace a WhatsApp, llegar a 100 seguidores reales y arrancar la fase de intriga del relanzamiento. Precio en bio ($65.000) distinto al del manual ($89.000): decidir con costos.
+
 ## Identidad visual
 - Colores: Carbón #000000 (50 %), Cal #FFFFFF (30 %), Noche #142875 (12 %), Brasa #FF6B35 (8 %, acentos y precios). Evitar texto Brasa sobre Cal.
 - Fuentes: Oswald Bold (titulares, mayúsculas), Archivo (texto), IBM Plex Mono (datos, tallas, numeración 07/30).
