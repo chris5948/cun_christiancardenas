@@ -150,6 +150,18 @@
     letter-spacing: 0.15em;
     cursor: pointer;
   }
+  .handsfree {
+    background: transparent;
+    border: 1px solid var(--muted);
+    border-radius: 999px;
+    color: var(--muted);
+    padding: 6px 14px;
+    font-family: "Rajdhani", sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.12em;
+    cursor: pointer;
+  }
+  .handsfree.on { border-color: var(--cyan); color: var(--cyan); box-shadow: 0 0 12px rgba(0, 220, 255, 0.35); }
   .credit { font-size: 12px; letter-spacing: 0.12em; color: var(--muted); }
   .toast {
     position: fixed;
@@ -191,7 +203,7 @@
   <header>
     <div>
       <span class="pill"><span class="dot" id="dotVoice"></span>VOICE &middot; FISH AUDIO</span>
-      <span class="pill"><span class="dot" id="dotBrain"></span>BRAIN &middot; OPENROUTER</span>
+      <span class="pill"><span class="dot" id="dotBrain"></span>BRAIN &middot; CLAUDE</span>
     </div>
     <div id="clock"></div>
   </header>
@@ -211,7 +223,8 @@
   </main>
 
   <footer>
-    <div class="hint">Mantén <kbd>ESPACIO</kbd> o haz clic en el núcleo para hablar</div>
+    <div class="hint" id="hint">Mantén <kbd>ESPACIO</kbd> o haz clic en el núcleo para hablar</div>
+    <button type="button" class="handsfree" id="handsFree" title="Atajo: tecla M">MANOS LIBRES: NO</button>
     <form id="typeForm">
       <input id="typeBox" placeholder="O escríbele a JARVIS..." autocomplete="off">
       <button type="submit">SEND</button>
@@ -333,8 +346,11 @@
       speechSynthesis.speak(u);
     });
   }
+  let talking = false;
   async function speak(text) {
     const token = ++speakToken;
+    talking = true;
+    hfStop();
     setState('speaking');
     try {
       const r = await fetch('/api/tts', {
@@ -360,7 +376,11 @@
       toast(err.message);
       await backupVoice(text);
     }
-    if (token === speakToken) setState('idle');
+    if (token === speakToken) {
+      talking = false;
+      setState('idle');
+      hfResume();
+    }
   }
 
   // ---- talking to the brain
@@ -368,6 +388,7 @@
     text = text.trim();
     if (!text || busy) return;
     busy = true;
+    hfStop();
     stopSpeaking();
     showExchange(text, '');
     setState('thinking');
@@ -388,6 +409,7 @@
       replyEl.textContent = 'Perdí contacto con mi servidor. ¿Sigue abierta la ventana de JARVIS?';
       busy = false;
       setState('idle');
+      hfResume();
     }
   }
 
@@ -404,6 +426,7 @@
       return;
     }
     stopSpeaking();
+    hfStop();
     heard = '';
     interim = '';
     rec = new Recognition();
@@ -430,7 +453,7 @@
       listening = false;
       const said = (heard + interim).trim();
       if (said) send(said);
-      else setState('idle');
+      else { setState('idle'); hfResume(); }
     };
     try {
       rec.start();
@@ -445,6 +468,89 @@
       try { rec.stop(); } catch {}
     }
   }
+
+  // ---- hands-free mode: always listening, answers when it hears "Jarvis"
+  const WAKE = /\b(jarvis|yarvis|jarbis|yarbis|harvis|jarvi)\b[\s,.:!?¡¿]*/i;
+  let handsFree = localStorage.getItem('jarvisHandsFree') === '1';
+  let hfRec = null;
+  let hfRunning = false;
+  let hfArmedUntil = 0;   // tras oír solo "Jarvis", la siguiente frase va para él
+  let hfTimer = null;
+  function hfIdle() { return handsFree && !busy && !talking && !listening; }
+  function hfStop() {
+    clearTimeout(hfTimer);
+    if (hfRec && hfRunning) { try { hfRec.abort(); } catch {} }
+    hfRunning = false;
+  }
+  function hfResume() {
+    clearTimeout(hfTimer);
+    if (handsFree) hfTimer = setTimeout(hfStart, 400);
+  }
+  function hfStart() {
+    if (!hfIdle() || hfRunning || !Recognition) return;
+    const r = new Recognition();
+    hfRec = r;
+    r.lang = speechLang;
+    r.interimResults = true;
+    r.continuous = true;
+    r.onresult = (e) => {
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        const result = e.results[i];
+        const text = result[0].transcript.trim();
+        const m = text.match(WAKE);
+        const armed = Date.now() < hfArmedUntil;
+        if (!result.isFinal) {
+          if (m || armed) { setState('listening'); showExchange(text || '...', ''); }
+          continue;
+        }
+        if (m) {
+          const rest = text.slice(m.index + m[0].length).trim();
+          if (rest.length > 1) { hfArmedUntil = 0; send(rest); return; }
+          hfArmedUntil = Date.now() + 8000;
+          setState('listening');
+          showExchange('', `¿Sí, ${calls}?`);
+        } else if (armed && text) {
+          hfArmedUntil = 0;
+          send(text);
+          return;
+        } else if (!armed && !busy && !talking) {
+          setState('idle');
+        }
+      }
+    };
+    r.onerror = (e) => {
+      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
+        setHandsFree(false);
+        toast('Micrófono bloqueado. Haz clic en el icono a la izquierda de la barra de direcciones y permite el micrófono.');
+      }
+    };
+    r.onend = () => {
+      if (hfRec === r) hfRunning = false;
+      hfResume();  // Chrome corta la escucha cada cierto tiempo: la reanudamos
+    };
+    try { r.start(); hfRunning = true; } catch { hfRunning = false; hfResume(); }
+  }
+  function setHandsFree(on) {
+    handsFree = on;
+    localStorage.setItem('jarvisHandsFree', on ? '1' : '0');
+    const btn = $('handsFree');
+    btn.classList.toggle('on', on);
+    btn.textContent = on ? 'MANOS LIBRES: SÍ' : 'MANOS LIBRES: NO';
+    $('hint').innerHTML = on
+      ? 'Di <kbd>JARVIS</kbd> y tu pregunta. También puedes mantener <kbd>ESPACIO</kbd>'
+      : 'Mantén <kbd>ESPACIO</kbd> o haz clic en el núcleo para hablar';
+    if (on) {
+      if (!Recognition) { toast('La entrada de voz necesita Chrome o Edge.'); return setHandsFree(false); }
+      hfResume();
+    } else {
+      hfArmedUntil = 0;
+      hfStop();
+    }
+  }
+  $('handsFree').addEventListener('click', (e) => { e.currentTarget.blur(); setHandsFree(!handsFree); });
+  document.addEventListener('keydown', (e) => {
+    if (e.code === 'KeyM' && !e.repeat && e.target !== typeBox) setHandsFree(!handsFree);
+  });
 
   document.addEventListener('keydown', (e) => {
     if (e.code !== 'Space' || e.repeat || e.target === typeBox) return;
@@ -472,6 +578,7 @@
     const part = hour < 12 ? 'Buenos días' : hour < 18 ? 'Buenas tardes' : 'Buenas noches';
     const greeting = `${part}, ${calls}. Todos los sistemas están en línea.`;
     showExchange('', greeting);
+    setHandsFree(handsFree);
     speak(greeting);
   });
 </script>
