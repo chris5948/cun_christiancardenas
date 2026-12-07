@@ -296,12 +296,17 @@ def match_protocol(text: str) -> dict | None:
 
 # "Jarvis, pon Ed Maverick" -> abre YouTube Music con esa búsqueda.
 _MUSIC_VERB = re.compile(
-    r"^(?:(?:hola|oye|ok|okay)\s+)?(?:jarvis\s+)?(?:por favor\s+)?"
-    r"(pon|ponme|ponga|pongame|coloca|colocame|coloque|coloqueme|reproduce|reproduceme|reproduzca|"
-    r"toca|tocame|quiero escuchar|abre|abreme)\s+(.*)$"
+    r"\b(pon|ponme|ponga|pongame|coloca|colocame|coloque|coloqueme|reproduce|reproduceme|reproduzca|"
+    r"poner|ponerme|colocar|colocarme|reproducir|reproducirme|"
+    r"toca|tocame|quiero escuchar|abre|abreme|busca|buscame|busque|busqueme)\s+"
 )
-_MUSIC_WORDS = re.compile(r"\b(?:musica|cancion|canciones|album|disco|playlist|lista|youtube music|tema|temas)\b")
+_WEAK_VERBS = {"abre", "abreme", "busca", "buscame", "busque", "busqueme", "toca", "tocame"}
+_GREETING = re.compile(
+    r"^(?:(?:hola|oye|ok|okay|jarvis|por favor|porfa|me|puedes|podrias|quiero|que|ahora|ya)(?:\s+|$))*$"
+)
+_MUSIC_WORDS = re.compile(r"\b(?:musica|cancion|canciones|album|disco|playlist|lista|youtube music|youtube|tema|temas)\b")
 _NOT_MUSIC = re.compile(r"^(?:un|una)\s+(?:recordatorio|alarma|temporizador|nota|cita|evento)\b|^atencion\b")
+_PLACES = r"(?:google|youtube music|youtube|yt music)"
 _MUSIC_FILLER = re.compile(
     r"^(?:(?:un poco de|algo de|la|el|las|los|un|una|mi|mis|me)\s+)*"
     r"(?:(?:musica|canciones|cancion|album|disco|playlist|lista|temas|tema)\b\s*)?(?:(?:de|del)\s+)?"
@@ -311,16 +316,22 @@ _MUSIC_FILLER = re.compile(
 def match_music(text: str) -> tuple[str, str] | None:
     """Devuelve (url, lo que se busca) si la frase pide poner música."""
     said = _words(text)
-    m = _MUSIC_VERB.match(said)
-    if not m:
+    talks_music = bool(_MUSIC_WORDS.search(said))
+    found = None
+    for m in _MUSIC_VERB.finditer(said):
+        verb, rest = m.group(1), said[m.end():].strip()
+        at_start = bool(_GREETING.match(said[:m.start()].strip()))
+        if not rest or _NOT_MUSIC.match(rest):
+            continue
+        if verb in _WEAK_VERBS and not _MUSIC_WORDS.search(rest):
+            continue  # "abre el correo", "me toca estudiar"...
+        if at_start or talks_music:
+            found = rest  # nos quedamos con el último: "búscame en Google ... y colócame X"
+    if found is None:
         return None
-    verb, rest = m.group(1), m.group(2).strip()
-    if _NOT_MUSIC.match(rest):
-        return None
-    if verb in ("abre", "abreme") and not _MUSIC_WORDS.search(rest):
-        return None  # "abre ..." solo cuenta como música si menciona música
-    rest = re.sub(r"\s*(?:en|por)\s+(?:youtube music|youtube|yt music)$", "", rest).strip()
-    if rest in ("youtube music", "youtube"):
+    rest = re.sub(rf"^(?:(?:en|por)\s+)?{_PLACES}(?:\s+{_PLACES})*(?:\s+y\b)?\s*", "", found)
+    rest = re.sub(rf"\s*(?:en|por|de)\s+{_PLACES}(?:\s+{_PLACES})*$", "", rest).strip()
+    if rest in ("youtube music", "youtube", "google"):
         rest = ""
     query = _MUSIC_FILLER.sub("", rest, count=1).strip()
     if query.startswith("para "):
