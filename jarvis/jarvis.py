@@ -339,6 +339,73 @@ def run_karbon_task(cfg: dict[str, str], text: str) -> None:
     _notices.append(f"Su encargo de KARBON está listo, {title}. Se lo abrí en el navegador y quedó guardado en Documentos, carpeta KARBON.")
 
 
+# ---------------------------------------------------------------- "dile a Claude que…"
+# Abre Claude Code en una ventana nueva, en la carpeta del repositorio (donde vive la skill
+# karbon-redes), con la orden ya escrita. Ese Claude sí puede usar herramientas: editar videos
+# con ffmpeg, hacer carruseles, crear archivos… y pide permiso antes de instalar o borrar.
+
+REPO_DIR = ROOT.parent
+_TELL_CLAUDE = re.compile(
+    r"\b(?:dile|digale|pidele|pidale|encargale|encarguele|manda(?:le)?|pasale|preguntale|preguntele)\s+a\s+"
+    r"(?:claude|claud|clod|cloud|clode)\b[\s,:]*(?:que\s+)?(.*)$"
+)
+
+
+def match_tell_claude(text: str) -> str | None:
+    """Devuelve la orden (con tildes, como se dijo) si la frase es "dile a Claude que…"."""
+    said = _words(text)
+    m = _TELL_CLAUDE.search(said)
+    if not m or not m.group(1).strip():
+        return None
+    # recupera el texto original desde donde empieza la orden
+    order_words = m.group(1).split()
+    original = text.strip()
+    tokens = original.split()
+    for i in range(len(tokens)):
+        if _words(" ".join(tokens[i:])) == " ".join(order_words):
+            return " ".join(tokens[i:]).strip(" ,.")
+    return m.group(1)
+
+
+def media_dirs() -> tuple[Path, Path]:
+    docs = Path.home() / "Documents"
+    base = (docs if docs.is_dir() else Path.home()) / "KARBON"
+    material, entregas = base / "Material", base / "Entregas"
+    material.mkdir(parents=True, exist_ok=True)
+    entregas.mkdir(parents=True, exist_ok=True)
+    return material, entregas
+
+
+def launch_claude(order: str) -> bool:
+    material, entregas = media_dirs()
+    prompt = (
+        f"{order}\n\n(Contexto: soy Christian, de KARBON. Mi material grabado está en {material} "
+        f"y las entregas van en {entregas}. Usa la skill karbon-redes y la ficha jarvis/karbon.md. "
+        "Responde en español.)"
+    )
+    if NO_BROWSER:
+        log(f"(would launch claude in {REPO_DIR}) {prompt[:120]}")
+        return True
+    exe = claude_executable()
+    if not exe:
+        return False
+    try:
+        if sys.platform.startswith("win"):
+            flat = " ".join(prompt.replace('"', "").replace("`", "").split())  # comillas seguras en Windows
+            quoted = flat.replace("'", "''")
+            command = f"Set-Location -LiteralPath '{REPO_DIR}'; claude '{quoted}'"
+            subprocess.Popen(
+                ["powershell", "-NoExit", "-NoProfile", "-Command", command],
+                creationflags=getattr(subprocess, "CREATE_NEW_CONSOLE", 0), env=claude_child_env(),
+            )
+        else:
+            subprocess.Popen([exe, prompt], cwd=REPO_DIR, env=claude_child_env())
+        return True
+    except OSError as err:
+        log(f"No pude abrir Claude Code: {err}")
+        return False
+
+
 def brain_error(err: BrainError, cfg: dict[str, str]) -> str:
     title = cfg["JARVIS_CALLS_YOU"]
     detail = err.detail.lower()
@@ -600,6 +667,16 @@ class Handler(BaseHTTPRequestHandler):
                 log(f"JARVIS: {reply}  (protocol)")
                 self._json(200, {"reply": reply, "protocol": protocol["say"]})
                 return
+            order = match_tell_claude(text)
+            if order:
+                if launch_claude(order):
+                    reply = (f"Hecho, {title}. Le abrí Claude con su encargo en una ventana nueva. "
+                             "Si le pide permiso para algo, apruébelo allí.")
+                else:
+                    reply = f"No pude abrir Claude Code, {title}. Revise que el comando claude funcione."
+                log(f"JARVIS: {reply}  (Claude)")
+                self._json(200, {"reply": reply, "protocol": "claude"})
+                return
             if match_karbon(text) and not (abrir.match_site(text) or abrir.match_app(text)):
                 threading.Thread(target=run_karbon_task, args=(cfg, text), daemon=True).start()
                 reply = (f"Entendido, {title}. Preparo ese encargo de KARBON; tardará uno o dos minutos "
@@ -670,6 +747,14 @@ BANNER = r"""
 """
 
 
+def run_scheduled_task(text: str) -> None:
+    """python jarvis.py --encargo "…": para el Programador de tareas de Windows."""
+    cfg = load_settings()
+    run_karbon_task(cfg, text)
+    for notice in _notices:
+        print(notice)
+
+
 def main() -> None:
     try:
         # Line-buffered, so the address shows up right away even when the output goes to a log file.
@@ -708,4 +793,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 2 and sys.argv[1] == "--encargo":
+        run_scheduled_task(" ".join(sys.argv[2:]))
+    else:
+        main()
