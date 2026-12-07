@@ -1,0 +1,60 @@
+[
+  {
+    "nombre": "Pinterest",
+    "dice": [
+      "pinterest",
+      "pinteres",
+      "pinter est"
+    ],
+    "inicio": "https://www.pinterest.com/",
+    "buscar": "https://www.pinterest.com/search/pins/?q={q}",
+    "quitar": []
+  },
+  {
+    "nombre": "Coolors",
+    "dice": [
+      "coolors",
+      "colors",
+      "coolers",
+      "culors",
+      "kulors"
+    ],
+    "inicio": "https://coolors.co/generate",
+    "buscar": "https://coolors.co/palettes/trending/{q}",
+    "quitar": [
+      "paleta",
+      "paletas",
+      "de",
+      "colores",
+      "color",
+      "una",
+      "unas"
+    ]
+  },
+  {
+    "nombre": "Cosmos",
+    "dice": [
+      "cosmos"
+    ],
+    "inicio": "https://www.cosmos.so/",
+    "buscar": "https://www.google.com/search?q=site%3Acosmos.so+{q}"
+  },
+  {
+    "nombre": "Behance",
+    "dice": [
+      "behance",
+      "be hance",
+      "bihance"
+    ],
+    "inicio": "https://www.behance.net/",
+    "buscar": "https://www.behance.net/search/projects?search={q}"
+  },
+  {
+    "nombre": "Google",
+    "dice": [
+      "google"
+    ],
+    "inicio": "https://www.google.com/",
+    "buscar": "https://www.google.com/search?q={q}"
+  }
+]

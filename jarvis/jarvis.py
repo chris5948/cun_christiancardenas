@@ -21,6 +21,8 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+import abrir
+
 ROOT = Path(__file__).resolve().parent
 ENV_FILE = ROOT / ".env"
 ENV_EXAMPLE = ROOT / ".env.example"
@@ -351,6 +353,39 @@ def open_url(url: str) -> None:
 # ---------------------------------------------------------------- web server
 
 class Handler(BaseHTTPRequestHandler):
+    def _open_things(self, text: str, title: str) -> str | None:
+        """Archivos, programas y páginas conocidas. Devuelve la respuesta o None."""
+        wanted = abrir.match_file(text)
+        if wanted:
+            keys, exts = wanted
+            found = abrir.find_files(keys, exts)
+            if not found:
+                return f"No encontré ningún archivo con {' '.join(keys)} en su nombre, {title}."
+            best = found[0]
+            if NO_BROWSER:
+                log(f"(would open) {best}")
+            elif not abrir.open_path(best):
+                return f"Encontré {best.name}, pero Windows no me dejó abrirlo, {title}."
+            for other in found[1:]:
+                log(f"        también: {other}")
+            more = f" Hay {len(found) - 1} parecidos más en la ventana de JARVIS." if len(found) > 1 else ""
+            return f"Abriendo {best.name}, {title}.{more}"
+        app = abrir.match_app(text)
+        if app:
+            link = abrir.find_shortcut(app["atajo"])
+            if link and (NO_BROWSER or abrir.open_path(link)):
+                if NO_BROWSER:
+                    log(f"(would open) {link}")
+                return f"Abriendo {app['nombre']}, {title}."
+            open_url(app["web"])
+            return f"No encontré {app['nombre']} instalado, {title}. Le abro su página web."
+        site = abrir.match_site(text)
+        if site:
+            url, name, query = site
+            open_url(url)
+            return f"Buscando {query} en {name}, {title}." if query else f"Abriendo {name}, {title}."
+        return None
+
     server_version = "JARVIS"
 
     def log_message(self, format: str, *args) -> None:  # keep the window readable
@@ -431,6 +466,11 @@ class Handler(BaseHTTPRequestHandler):
                          if query else f"Abriendo YouTube Music, {title}.")
                 log(f"JARVIS: {reply}  (música)")
                 self._json(200, {"reply": reply, "protocol": "musica"})
+                return
+            done = self._open_things(text, title)
+            if done:
+                log(f"JARVIS: {done}  (abrir)")
+                self._json(200, {"reply": done, "protocol": "abrir"})
                 return
             try:
                 reply = think(cfg, text)
