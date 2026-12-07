@@ -571,6 +571,22 @@
     send(text);
   });
 
+  // ---- avisos del servidor (por ejemplo, "su encargo de KARBON está listo")
+  const pendingNotices = [];
+  async function pollNotices() {
+    try {
+      const r = await fetch('/api/avisos');
+      const data = await r.json();
+      pendingNotices.push(...(data.avisos || []));
+    } catch {}
+    if (pendingNotices.length && audioCtx && !busy && !talking && !listening) {
+      const notice = pendingNotices.shift();
+      showExchange('', notice);
+      speak(notice);
+    }
+  }
+  setInterval(pollNotices, 4000);
+
   $('wake').addEventListener('click', () => {
     $('wake').remove();
     initAudio();

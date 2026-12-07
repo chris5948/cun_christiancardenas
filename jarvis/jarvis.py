@@ -5,6 +5,7 @@ Start it with run.bat (Windows) or ./run.sh (Mac/Linux).
 """
 from __future__ import annotations
 
+import html
 import json
 import os
 import re
@@ -214,6 +215,128 @@ def think(cfg: dict[str, str], text: str) -> str:
         _history.extend([{"role": "user", "content": text}, {"role": "assistant", "content": reply}])
         del _history[:-16]  # las últimas 8 conversaciones
     return reply
+
+
+# ---------------------------------------------------------------- encargos de KARBON
+# "Jarvis, hazme la estrategia de reels de esta semana para KARBON": Claude escribe un documento
+# completo en segundo plano, se guarda en Documentos\KARBON\Estrategias y se abre en el navegador.
+
+KARBON_FILE = ROOT / "karbon.md"
+KARBON_TIMEOUT = 420  # segundos
+_BRAND = re.compile(r"\b(?:karbon|carbon|krbn|grafstyles|graf styles|mi marca)\b")
+_TASK = re.compile(
+    r"\b(?:estrategia|estrategias|plan|planea|planeacion|calendario|cronograma|parrilla|guion|guiones|"
+    r"gancho|ganchos|idea|ideas|carrusel|carruseles|reel|reels|post|posts|publicacion|publicaciones|"
+    r"historia|historias|tiktok|tiktoks|preventa|ventas|vender|contenido|caption|captions|copy|textos|"
+    r"campana|lanzamiento|drop|evalua|evaluacion|analiza|analisis|clientes|publico)\b"
+)
+_notices: list[str] = []  # avisos para que la página los diga en voz alta
+
+
+def match_karbon(text: str) -> bool:
+    said = _words(text)
+    return bool(_BRAND.search(said) and _TASK.search(said))
+
+
+def karbon_prompt() -> str:
+    try:
+        brand = KARBON_FILE.read_text(encoding="utf-8-sig")
+    except FileNotFoundError:
+        brand = "(No hay ficha de marca: karbon.md no existe.)"
+    days = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
+    today = f"{days[time.localtime().tm_wday]} {time.strftime('%Y-%m-%d %H:%M')}"
+    return (
+        "Eres estratega de marketing y director creativo de KARBON, una marca de ropa urbana pequeña de "
+        "Ibagué, Colombia. Escribes en español latinoamericano, directo y práctico, para un diseñador que "
+        "trabaja solo. Nada genérico: todo concreto, con fechas, horas, textos listos para copiar y metas "
+        "medibles. El objetivo es que el contenido genere tanto deseo que la gente pida sola por preventa "
+        "antes de producir, con el menor esfuerzo de venta manual posible.\n\n"
+        f"Hoy es {today} (hora de Colombia). Cuando pongas fechas, usa días reales a partir de mañana.\n\n"
+        "Entrega SOLO el cuerpo de un documento HTML (sin <html>, <head> ni <body>, sin estilos ni scripts), "
+        "usando <h1>, <h2>, <h3>, <p>, <ul>, <ol>, <li>, <table>, <tr>, <th>, <td>, <strong> y <em>. "
+        "Empieza con un <h1> con el título y un párrafo de resumen de tres líneas. Cuando aplique, incluye: "
+        "calendario con día, fecha, hora, red y formato; para cada video el gancho de los primeros 2 segundos, "
+        "el guion plano por plano con duración, el texto en pantalla, el caption y los hashtags; para cada "
+        "carrusel el texto de cada diapositiva; secuencias de historias con stickers; el llamado a la acción "
+        "hacia la preventa; respuestas automáticas para WhatsApp y DM; y cómo evaluar los resultados "
+        "(métricas, metas y qué cambiar si no se cumplen). No inventes cifras de sus cuentas: si hacen falta, "
+        "di qué dato debe medir él.\n\nFICHA DE MARCA:\n" + brand
+    )
+
+
+_PAGE = """<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>{title}</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&family=Archivo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{{margin:0;background:#fff;color:#000;font:16px/1.55 Archivo,Arial,sans-serif}}
+header{{background:#000;color:#fff;padding:28px 6vw}} header b{{color:#FF6B35}}
+main{{max-width:980px;margin:0 auto;padding:24px 6vw 80px}}
+h1,h2,h3{{font-family:Oswald,Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em;line-height:1.15}}
+h1{{font-size:38px;margin:.2em 0}} h2{{font-size:26px;border-top:4px solid #000;padding-top:14px;margin-top:40px}}
+h3{{font-size:19px;color:#142875}} strong{{color:#142875}}
+table{{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}}
+th{{background:#142875;color:#fff;text-align:left}} th,td{{padding:8px 10px;border:1px solid #ccd;vertical-align:top}}
+tr:nth-child(even) td{{background:#f4f5fa}}
+footer{{color:#666;font-size:13px;margin-top:48px}}
+</style></head><body><header>KARBON · <b>Encargo a JARVIS</b> · {date}</header><main>
+<p style="color:#666">Pedido: “{ask}”</p>
+{body}
+<footer>Hecho por JARVIS con Claude. Revísalo antes de publicar: las cifras y horas son un punto de partida.</footer>
+</main></body></html>"""
+
+
+def _karbon_dir() -> Path:
+    docs = Path.home() / "Documents"
+    if not docs.is_dir():
+        docs = Path.home()
+    folder = docs / "KARBON" / "Estrategias"
+    folder.mkdir(parents=True, exist_ok=True)
+    return folder
+
+
+def run_karbon_task(cfg: dict[str, str], text: str) -> None:
+    title = cfg["JARVIS_CALLS_YOU"]
+    exe = claude_executable()
+    if not exe:
+        _notices.append(brain_error(BrainError("missing"), cfg))
+        return
+    BRAIN_DIR.mkdir(exist_ok=True)
+    prompt_file = BRAIN_DIR / "karbon_prompt.txt"
+    prompt_file.write_text(karbon_prompt(), encoding="utf-8")
+    command = [
+        exe, "-p", "--output-format", "json",
+        "--model", cfg.get("JARVIS_KARBON_MODEL") or "sonnet",
+        "--system-prompt-file", str(prompt_file),
+        "--tools", "", "--strict-mcp-config", "--disable-slash-commands", "--no-session-persistence",
+    ]
+    log(f"KARBON: preparando encargo… ({text})")
+    try:
+        done = subprocess.run(
+            command, input=f"Encargo de Christian: {text}", capture_output=True, text=True,
+            encoding="utf-8", errors="replace", timeout=KARBON_TIMEOUT, cwd=BRAIN_DIR, env=claude_child_env(),
+        )
+        data = json.loads(done.stdout.strip().splitlines()[-1])
+        body = data.get("result")
+        if data.get("is_error") or not isinstance(body, str) or not body.strip():
+            raise BrainError("failed", str(body or data)[:400])
+    except subprocess.TimeoutExpired:
+        _notices.append(f"El encargo de KARBON tardó demasiado, {title}. Pídamelo más corto.")
+        return
+    except (BrainError, json.JSONDecodeError, IndexError, OSError) as err:
+        log(f"KARBON: error {err}")
+        detail = err if isinstance(err, BrainError) else BrainError("failed", str(err))
+        _notices.append(brain_error(detail, cfg))
+        return
+    body = re.sub(r"^```(?:html)?\s*|\s*```$", "", body.strip())
+    body = re.sub(r"(?is)<\s*(script|style|iframe)[^>]*>.*?<\s*/\s*\1\s*>", "", body)
+    heading = re.search(r"(?is)<h1[^>]*>(.*?)</h1>", body)
+    name = re.sub(r"<[^>]+>", "", heading.group(1)).strip() if heading else "Estrategia KARBON"
+    slug = re.sub(r"[^a-z0-9]+", "-", _words(name))[:50].strip("-") or "estrategia"
+    path = _karbon_dir() / f"{time.strftime('%Y-%m-%d_%H%M')}_{slug}.html"
+    path.write_text(_PAGE.format(title=html.escape(name), date=time.strftime("%d/%m/%Y %H:%M"),
+                                 ask=html.escape(text), body=body), encoding="utf-8")
+    log(f"KARBON: listo → {path}")
+    open_url(path.as_uri())
+    _notices.append(f"Su encargo de KARBON está listo, {title}. Se lo abrí en el navegador y quedó guardado en Documentos, carpeta KARBON.")
 
 
 def brain_error(err: BrainError, cfg: dict[str, str]) -> str:
@@ -444,6 +567,10 @@ class Handler(BaseHTTPRequestHandler):
                 "lang": cfg["JARVIS_LANG"],
                 "protocols": [p["say"] for p in load_protocols()],
             })
+        elif path == "/api/avisos":
+            notices = list(_notices)
+            del _notices[:len(notices)]
+            self._json(200, {"avisos": notices})
         elif path == "/favicon.ico":
             self._send(204, b"", "image/x-icon")
         else:
@@ -472,6 +599,13 @@ class Handler(BaseHTTPRequestHandler):
                 reply = str(protocol.get("reply") or "De inmediato, {you}.").replace("{you}", title)
                 log(f"JARVIS: {reply}  (protocol)")
                 self._json(200, {"reply": reply, "protocol": protocol["say"]})
+                return
+            if match_karbon(text) and not (abrir.match_site(text) or abrir.match_app(text)):
+                threading.Thread(target=run_karbon_task, args=(cfg, text), daemon=True).start()
+                reply = (f"Entendido, {title}. Preparo ese encargo de KARBON; tardará uno o dos minutos "
+                         "y le aviso cuando esté listo.")
+                log(f"JARVIS: {reply}  (KARBON)")
+                self._json(200, {"reply": reply, "protocol": "karbon"})
                 return
             music = None if abrir.mentions_place(text) or abrir.match_file(text) else match_music(text)
             if music:
