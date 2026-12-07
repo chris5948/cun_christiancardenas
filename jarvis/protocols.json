@@ -1,0 +1,22 @@
+[
+  {
+    "say": "activa el modo e-girl",
+    "voice": "98655a12fa944e26b274c535e5e03842",
+    "reply": "Hey. Let's bring your dreams to reality. What can I do for you?"
+  },
+  {
+    "say": "activa el modo jarvis",
+    "voice": "default",
+    "reply": "Voz de JARVIS restaurada, {you}. ¿Hacemos como que eso nunca pasó?"
+  },
+  {
+    "say": "activa el protocolo fiesta",
+    "reply": "De inmediato, {you}. Iniciando el protocolo fiesta.",
+    "open": ["https://open.spotify.com"]
+  },
+  {
+    "say": "activa el modo trabajo",
+    "reply": "Por supuesto, {you}. Abriendo su espacio de trabajo.",
+    "open": ["https://mail.google.com", "https://calendar.google.com"]
+  }
+]

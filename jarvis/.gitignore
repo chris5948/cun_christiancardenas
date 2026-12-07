@@ -1,0 +1,9 @@
+# your keys stay out of git
+.env
+
+.venv/
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+.cerebro/
