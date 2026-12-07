@@ -15,6 +15,11 @@
     "open": ["https://open.spotify.com"]
   },
   {
+    "say": "activa el modo estudio",
+    "reply": "Modo estudio activado, {you}. Le pongo a Ed Maverick para concentrarse.",
+    "open": ["https://music.youtube.com/search?q=ed+maverick"]
+  },
+  {
     "say": "activa el modo trabajo",
     "reply": "Por supuesto, {you}. Abriendo su espacio de trabajo.",
     "open": ["https://mail.google.com", "https://calendar.google.com"]

@@ -15,6 +15,7 @@ import threading
 import time
 import unicodedata
 import urllib.error
+import urllib.parse
 import urllib.request
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -293,6 +294,42 @@ def match_protocol(text: str) -> dict | None:
     return None
 
 
+# "Jarvis, pon Ed Maverick" -> abre YouTube Music con esa búsqueda.
+_MUSIC_VERB = re.compile(
+    r"^(?:(?:hola|oye|ok|okay)\s+)?(?:jarvis\s+)?(?:por favor\s+)?"
+    r"(pon|ponme|ponga|pongame|coloca|colocame|coloque|coloqueme|reproduce|reproduceme|reproduzca|"
+    r"toca|tocame|quiero escuchar|abre|abreme)\s+(.*)$"
+)
+_MUSIC_WORDS = re.compile(r"\b(?:musica|cancion|canciones|album|disco|playlist|lista|youtube music|tema|temas)\b")
+_NOT_MUSIC = re.compile(r"^(?:un|una)\s+(?:recordatorio|alarma|temporizador|nota|cita|evento)\b|^atencion\b")
+_MUSIC_FILLER = re.compile(
+    r"^(?:(?:un poco de|algo de|la|el|las|los|un|una|mi|mis|me)\s+)*"
+    r"(?:(?:musica|canciones|cancion|album|disco|playlist|lista|temas|tema)\b\s*)?(?:(?:de|del)\s+)?"
+)
+
+
+def match_music(text: str) -> tuple[str, str] | None:
+    """Devuelve (url, lo que se busca) si la frase pide poner música."""
+    said = _words(text)
+    m = _MUSIC_VERB.match(said)
+    if not m:
+        return None
+    verb, rest = m.group(1), m.group(2).strip()
+    if _NOT_MUSIC.match(rest):
+        return None
+    if verb in ("abre", "abreme") and not _MUSIC_WORDS.search(rest):
+        return None  # "abre ..." solo cuenta como música si menciona música
+    rest = re.sub(r"\s*(?:en|por)\s+(?:youtube music|youtube|yt music)$", "", rest).strip()
+    if rest in ("youtube music", "youtube"):
+        rest = ""
+    query = _MUSIC_FILLER.sub("", rest, count=1).strip()
+    if query.startswith("para "):
+        query = "musica " + query  # "pon música para estudiar"
+    if not query or query in ("musica", "algo"):
+        return "https://music.youtube.com/", ""
+    return "https://music.youtube.com/search?q=" + urllib.parse.quote_plus(query), query
+
+
 def open_url(url: str) -> None:
     if NO_BROWSER:
         log(f"(would open) {url}")
@@ -374,6 +411,15 @@ class Handler(BaseHTTPRequestHandler):
                 reply = str(protocol.get("reply") or "De inmediato, {you}.").replace("{you}", title)
                 log(f"JARVIS: {reply}  (protocol)")
                 self._json(200, {"reply": reply, "protocol": protocol["say"]})
+                return
+            music = match_music(text)
+            if music:
+                url, query = music
+                open_url(url)
+                reply = (f"Buscando {query} en YouTube Music, {title}. Dele play cuando aparezca."
+                         if query else f"Abriendo YouTube Music, {title}.")
+                log(f"JARVIS: {reply}  (música)")
+                self._json(200, {"reply": reply, "protocol": "musica"})
                 return
             try:
                 reply = think(cfg, text)
