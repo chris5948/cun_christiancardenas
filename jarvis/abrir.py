@@ -21,6 +21,7 @@ def words(text: str) -> str:
 
 
 _VERBS = (
+    r"pon|ponme|ponga|pongame|coloca|colocame|coloque|coloqueme|"
     r"busca|buscame|busque|busqueme|buscar|encuentra|encuentrame|abre|abreme|abrir|"
     r"muestrame|muestra|ensename|quiero ver|entra a|entra en|ve a|llevame a|inicia|ejecuta|lanza"
 )
@@ -53,7 +54,7 @@ def match_site(text: str) -> tuple[str, str, str] | None:
         rest = said[verb.end():]
         rest = re.sub(rf"\b(?:en|de|desde|a|por)?\s*(?:la pagina de\s+|el sitio de\s+)?{re.escape(hit)}\b", " ", rest)
         rest = re.sub(rf"\b(?:{_VERBS})\b", " ", rest)
-        rest = re.sub(r"^\s*(?:(?:y|me|algo de|la pagina|el sitio|la app)\s+)*", "", rest)
+        rest = re.sub(r"^\s*(?:(?:y|me|con|sobre|algo de|la pagina|el sitio|la app)\s+)*", "", rest)
         rest = re.sub(r"\s+(?:y|por favor|porfa)\s*$", "", rest)
         drop = {words(w) for w in site.get("quitar") or []}
         query = " ".join(w for w in rest.split() if w not in drop)
@@ -62,6 +63,16 @@ def match_site(text: str) -> tuple[str, str, str] | None:
             return url, site.get("nombre", hit), query
         return site["inicio"], site.get("nombre", hit), ""
     return None
+
+
+def mentions_place(text: str) -> bool:
+    """¿Nombra una página o programa conocido (no YouTube Music)? Así "colócame Instagram" no va a la música."""
+    said = words(text)
+    if re.search(r"\b(?:youtube music|yt music)\b", said):
+        return False
+    names = [a for site in load_sites() if site.get("nombre") != "Google" for a in site["dice"]]
+    names += [a for app in APPS for a in app["dice"]]
+    return any(re.search(rf"\b{re.escape(words(n))}\b", said) for n in names)
 
 
 # ---------------------------------------------------------------- programas

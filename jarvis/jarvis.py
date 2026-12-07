@@ -473,7 +473,7 @@ class Handler(BaseHTTPRequestHandler):
                 log(f"JARVIS: {reply}  (protocol)")
                 self._json(200, {"reply": reply, "protocol": protocol["say"]})
                 return
-            music = match_music(text)
+            music = None if abrir.mentions_place(text) or abrir.match_file(text) else match_music(text)
             if music:
                 url, query = music
                 open_url(url)
