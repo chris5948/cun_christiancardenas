@@ -71,6 +71,18 @@ APPS = [
      "atajo": ["capcut"], "web": "https://www.capcut.com/"},
     {"nombre": "Adobe Acrobat", "dice": ["adobe acrobat", "acrobat", "acrobat reader"],
      "atajo": ["acrobat"], "web": "https://acrobat.adobe.com/"},
+    {"nombre": "Illustrator", "dice": ["illustrator", "ilustrator", "ilustrador", "adobe ilustrador"],
+     "atajo": ["illustrator"]},
+    {"nombre": "Photoshop", "dice": ["photoshop", "photo shop", "fotoshop", "foto shop"],
+     "atajo": ["photoshop"]},
+    {"nombre": "InDesign", "dice": ["indesign", "in design", "indesing", "in desing"],
+     "atajo": ["indesign"]},
+    {"nombre": "Premiere Pro", "dice": ["premiere pro", "premiere", "premier pro", "premier"],
+     "atajo": ["premiere"]},
+    {"nombre": "Claude", "dice": ["claude", "claud", "clod", "cloud", "clode"],
+     "atajo": ["claude"], "web": "https://claude.ai/new", "no_atajo": ["code"]},
+    {"nombre": "Siki", "dice": ["siki", "ciki", "sikki", "seeki", "zikki"],
+     "atajo": ["siki"]},
 ]
 
 
@@ -86,14 +98,30 @@ def _shortcut_dirs() -> list[Path]:
     return [d for d in dirs if str(d) and d.is_dir()]
 
 
-def find_shortcut(keys: list[str]) -> Path | None:
+def find_shortcut(keys: list[str], avoid: list[str] | None = None) -> Path | None:
+    avoid = ["uninstall", "desinstalar", "uninst", *(avoid or [])]
     for folder in _shortcut_dirs():
         for path in folder.rglob("*.lnk"):
             name = words(path.stem)
-            if any(k in name.replace(" ", "") or k in name for k in keys) and "uninstall" not in name \
-                    and "desinstalar" not in name:
+            joined = name.replace(" ", "")
+            if any(k in joined for k in keys) and not any(a in name for a in avoid):
                 return path
     return None
+
+
+_OPEN_ANY = re.compile(r"\b(?:abre|abreme|abrir|inicia|ejecuta|lanza)\s+(?:el programa\s+|la app\s+|la aplicacion\s+)?(.+)$")
+
+
+def match_any_app(text: str) -> tuple[str, Path] | None:
+    """"Abre Figma": cualquier programa con acceso directo en el menú Inicio o el escritorio."""
+    m = _OPEN_ANY.search(words(text))
+    if not m:
+        return None
+    keys = [w for w in m.group(1).split() if w not in _STOP]
+    if not keys or len(keys) > 3:
+        return None
+    link = find_shortcut(["".join(keys)])
+    return (link.stem, link) if link else None
 
 
 def match_app(text: str) -> dict | None:

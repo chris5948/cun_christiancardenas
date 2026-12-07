@@ -37,7 +37,8 @@
       "cosmos"
     ],
     "inicio": "https://www.cosmos.so/",
-    "buscar": "https://www.google.com/search?q=site%3Acosmos.so+{q}"
+    "buscar": "https://www.google.com/search?q=site%3Acosmos.so+{q}",
+    "quitar": []
   },
   {
     "nombre": "Behance",
@@ -47,7 +48,141 @@
       "bihance"
     ],
     "inicio": "https://www.behance.net/",
-    "buscar": "https://www.behance.net/search/projects?search={q}"
+    "buscar": "https://www.behance.net/search/projects?search={q}",
+    "quitar": []
+  },
+  {
+    "nombre": "Instagram",
+    "dice": [
+      "instagram",
+      "insta",
+      "instagrám"
+    ],
+    "inicio": "https://www.instagram.com/",
+    "buscar": "https://www.instagram.com/explore/search/keyword/?q={q}",
+    "quitar": [
+      "mi",
+      "mis",
+      "perfil",
+      "cuenta",
+      "pagina",
+      "redes",
+      "sociales",
+      "red",
+      "social",
+      "chats",
+      "chat",
+      "mensajes",
+      "inicio",
+      "feed",
+      "revisa",
+      "revisar",
+      "revisame",
+      "que",
+      "me",
+      "la",
+      "el"
+    ]
+  },
+  {
+    "nombre": "TikTok",
+    "dice": [
+      "tiktok",
+      "tik tok",
+      "tictoc",
+      "tic toc"
+    ],
+    "inicio": "https://www.tiktok.com/",
+    "buscar": "https://www.tiktok.com/search?q={q}",
+    "quitar": [
+      "mi",
+      "mis",
+      "perfil",
+      "cuenta",
+      "pagina",
+      "redes",
+      "sociales",
+      "red",
+      "social",
+      "chats",
+      "chat",
+      "mensajes",
+      "inicio",
+      "feed",
+      "revisa",
+      "revisar",
+      "revisame",
+      "que",
+      "me",
+      "la",
+      "el"
+    ]
+  },
+  {
+    "nombre": "WhatsApp Web",
+    "dice": [
+      "whatsapp web",
+      "whatsapp",
+      "wasap",
+      "guasap",
+      "whats app"
+    ],
+    "inicio": "https://web.whatsapp.com/",
+    "quitar": [
+      "mi",
+      "mis",
+      "perfil",
+      "cuenta",
+      "pagina",
+      "redes",
+      "sociales",
+      "red",
+      "social",
+      "chats",
+      "chat",
+      "mensajes",
+      "inicio",
+      "feed",
+      "revisa",
+      "revisar",
+      "revisame",
+      "que",
+      "me",
+      "la",
+      "el"
+    ]
+  },
+  {
+    "nombre": "Gemini",
+    "dice": [
+      "gemini",
+      "yemini",
+      "geminis"
+    ],
+    "inicio": "https://gemini.google.com/app",
+    "quitar": [
+      "mi",
+      "mis",
+      "perfil",
+      "cuenta",
+      "pagina",
+      "redes",
+      "sociales",
+      "red",
+      "social",
+      "chats",
+      "chat",
+      "mensajes",
+      "inicio",
+      "feed",
+      "revisa",
+      "revisar",
+      "revisame",
+      "que",
+      "me",
+      "la",
+      "el"
+    ]
   },
   {
     "nombre": "Google",

@@ -370,20 +370,35 @@ class Handler(BaseHTTPRequestHandler):
                 log(f"        también: {other}")
             more = f" Hay {len(found) - 1} parecidos más en la ventana de JARVIS." if len(found) > 1 else ""
             return f"Abriendo {best.name}, {title}.{more}"
+        site = abrir.match_site(text)
+        if site and site[2]:  # "busca en TikTok tutoriales de Illustrator": manda la página
+            url, name, query = site
+            open_url(url)
+            return f"Buscando {query} en {name}, {title}."
         app = abrir.match_app(text)
         if app:
-            link = abrir.find_shortcut(app["atajo"])
+            link = abrir.find_shortcut(app["atajo"], app.get("no_atajo"))
             if link and (NO_BROWSER or abrir.open_path(link)):
                 if NO_BROWSER:
                     log(f"(would open) {link}")
                 return f"Abriendo {app['nombre']}, {title}."
-            open_url(app["web"])
-            return f"No encontré {app['nombre']} instalado, {title}. Le abro su página web."
-        site = abrir.match_site(text)
+            if app.get("web"):
+                open_url(app["web"])
+                return f"No encontré {app['nombre']} instalado, {title}. Le abro su página web."
+            return (f"No encontré {app['nombre']} en el menú Inicio ni en el escritorio, {title}. "
+                    "Dígame cómo se llama exactamente su acceso directo.")
         if site:
             url, name, query = site
             open_url(url)
             return f"Buscando {query} en {name}, {title}." if query else f"Abriendo {name}, {title}."
+        other = abrir.match_any_app(text)
+        if other:
+            name, link = other
+            if NO_BROWSER:
+                log(f"(would open) {link}")
+            elif not abrir.open_path(link):
+                return None
+            return f"Abriendo {name}, {title}."
         return None
 
     server_version = "JARVIS"
